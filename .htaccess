@@ -1,0 +1,9 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:config|includes|lib|sql|tests|scratch)/ - [F,L]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule \.(?:sql|md|log|env|sh|py)$ - [F,L,NC]
+RewriteRule ^router\.php$ - [F,L]
+RewriteRule ^uploads/.*\.(?:php[0-9]?|phtml|phar)$ - [F,L,NC]
+</IfModule>

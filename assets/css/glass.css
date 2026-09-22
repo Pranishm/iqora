@@ -1,0 +1,309 @@
+/* ==========================================================================
+   HexMind — glass layer
+   Loaded after style.css. Keeps every token, spacing rule and component class
+   from the base sheet and restyles the surfaces: frosted panels over a slow
+   aurora field, hairline highlights, depth from light rather than from borders.
+
+   Two rules kept this readable rather than merely fashionable:
+   1. Text never sits on a transparent surface. Panels are frosted to at least
+      82% opacity, so body copy keeps its contrast against whatever drifts
+      behind it.
+   2. Blur is a luxury, not a dependency. Where backdrop-filter is unsupported
+      the @supports fallback makes panels solid, and the page is unchanged in
+      substance.
+   ========================================================================== */
+
+:root{
+  --glass-bg:rgba(255,255,255,.82);
+  --glass-bg-soft:rgba(255,255,255,.62);
+  --glass-line:rgba(255,255,255,.75);
+  --glass-edge:rgba(16,21,50,.07);
+  --glass-blur:18px;
+  --glass-sh:0 1px 1px rgba(16,21,50,.04), 0 8px 24px -12px rgba(16,21,50,.18);
+  --glass-sh-lg:0 2px 4px rgba(16,21,50,.05), 0 24px 56px -28px rgba(16,21,50,.28);
+  --aurora-1:#7C9CFF;
+  --aurora-2:#FFC857;
+  --aurora-3:#5BD2B0;
+  --aurora-alpha:.30;
+}
+
+/* ------------------------------------------------------------- backdrop -- */
+/* Fixed, never scrolls, never intercepts a click. */
+body{
+  background:
+    radial-gradient(1100px 620px at 12% -8%,  rgba(124,156,255,var(--aurora-alpha)), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%,    rgba(255,200,87,calc(var(--aurora-alpha) * .72)), transparent 58%),
+    radial-gradient(880px 680px at 74% 96%,   rgba(91,210,176,calc(var(--aurora-alpha) * .6)), transparent 60%),
+    linear-gradient(180deg,#F2F5FC 0%, #EDF1FA 48%, #F4F6FB 100%);
+  background-attachment:fixed;
+}
+
+/* A faint grain over the gradient stops the large flat areas from banding. */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(16,21,50,.055) .5px, transparent .5px);
+  background-size:3px 3px;
+  opacity:.5;
+}
+.shell{position:relative; z-index:1}
+
+/* --------------------------------------------------------------- panels -- */
+.card,
+.panel,
+.chat,
+.table-wrap{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-sh), inset 0 1px 0 var(--glass-line);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(165%);
+  transition:box-shadow .22s ease, transform .22s ease, border-color .22s ease;
+}
+
+/* Lift only on genuinely interactive cards, so a static panel does not
+   pretend to be a button. */
+a.card:hover,
+.card--link:hover,
+.card.is-interactive:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--glass-sh-lg), inset 0 1px 0 var(--glass-line);
+  border-color:rgba(124,156,255,.42);
+}
+
+.card__head{
+  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+  border-bottom:1px solid var(--glass-edge);
+}
+
+/* ------------------------------------------------------------- sidebar --- */
+.sidebar{
+  background:linear-gradient(168deg, rgba(15,21,56,.94) 0%, rgba(30,39,97,.90) 52%, rgba(20,27,71,.94) 100%);
+  border-right:1px solid rgba(255,255,255,.10);
+  box-shadow:1px 0 0 rgba(16,21,50,.04), 24px 0 56px -40px rgba(16,21,50,.45);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+}
+.sidebar__brand{border-bottom:1px solid rgba(255,255,255,.10)}
+.brand-mark{
+  background:linear-gradient(145deg,var(--gold-500),var(--gold-600));
+  box-shadow:0 6px 18px -8px rgba(255,200,87,.9), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.nav-item{border-radius:10px}
+.nav-item:hover{background:rgba(255,255,255,.10)}
+.nav-item.is-active{
+  background:linear-gradient(90deg, rgba(255,200,87,.20), rgba(255,255,255,.05));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+/* -------------------------------------------------------------- topbar --- */
+.topbar{
+  background:rgba(255,255,255,.72);
+  border-bottom:1px solid var(--glass-edge);
+  box-shadow:0 1px 0 rgba(255,255,255,.6), 0 12px 28px -26px rgba(16,21,50,.5);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);
+  backdrop-filter:blur(16px) saturate(170%);
+  position:sticky; top:0; z-index:20;
+}
+
+/* --------------------------------------------------------------- inputs -- */
+.input,.select,.textarea,
+input[type=text],input[type=email],input[type=password],input[type=search],
+input[type=number],input[type=date],select,textarea{
+  background:rgba(255,255,255,.70);
+  border:1px solid rgba(16,21,50,.10);
+  box-shadow:inset 0 1px 2px rgba(16,21,50,.04);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  transition:border-color .16s, box-shadow .16s, background .16s;
+}
+.input:focus,.select:focus,.textarea:focus,
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  background:rgba(255,255,255,.94);
+  border-color:rgba(124,156,255,.75);
+  box-shadow:0 0 0 3px rgba(124,156,255,.20);
+}
+
+/* -------------------------------------------------------------- buttons -- */
+.btn{
+  border-radius:10px;
+  box-shadow:0 1px 2px rgba(16,21,50,.06), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .14s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 6px 18px -8px rgba(16,21,50,.45)}
+.btn:active{transform:translateY(0)}
+.btn--primary{
+  background:linear-gradient(140deg,var(--navy-700),var(--navy-600) 60%,var(--navy-500));
+  border-color:transparent; color:#fff;
+}
+.btn--ghost{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+
+/* Focus must stay obvious on glass, where a faint ring disappears. */
+:focus-visible{outline:2px solid rgba(124,156,255,.95); outline-offset:2px}
+
+/* ---------------------------------------------------------------- chips -- */
+.chip,.pill,.badge{
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* ------------------------------------------------- AI-specific surfaces -- */
+/* The narration paragraph at the top of a dashboard. Tinted, not boxed: it is
+   the platform talking, and it should read differently from the data. */
+.ai-note{
+  position:relative;
+  padding:var(--s5) var(--s6) var(--s5) calc(var(--s6) + 6px);
+  border-radius:var(--r-lg);
+  background:linear-gradient(135deg, rgba(124,156,255,.16), rgba(255,255,255,.55) 55%, rgba(91,210,176,.13));
+  border:1px solid rgba(124,156,255,.24);
+  box-shadow:var(--glass-sh), inset 0 1px 0 rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  backdrop-filter:blur(14px) saturate(160%);
+  color:var(--ink-900);
+  line-height:1.62;
+}
+.ai-note::before{
+  content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px;
+  border-radius:3px;
+  background:linear-gradient(180deg,var(--aurora-1),var(--aurora-3));
+}
+.ai-note p:last-child{margin-bottom:0}
+
+/* Provenance line: which model, which prompt version, when. Small by design —
+   present for anyone who needs to audit an answer, quiet for everyone else. */
+.ai-meta{
+  display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.01em;
+  color:var(--ink-400);
+}
+.ai-meta .dot{width:5px; height:5px; border-radius:50%; background:var(--aurora-3)}
+.ai-meta .dot.is-stale{background:var(--mod)}
+.ai-meta .dot.is-fallback{background:var(--weak)}
+
+/* A judged verdict, wherever one is shown. */
+.verdict{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:3px 10px; border-radius:var(--r-full);
+  font-size:.72rem; font-weight:650; letter-spacing:.02em;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.verdict.is-weak    {background:rgba(198,57,75,.12);  color:var(--weak);   border:1px solid rgba(198,57,75,.22)}
+.verdict.is-moderate{background:rgba(192,132,23,.12); color:var(--mod);    border:1px solid rgba(192,132,23,.22)}
+.verdict.is-strong  {background:rgba(27,138,93,.12);  color:var(--strong); border:1px solid rgba(27,138,93,.22)}
+
+/* Queue indicator: work the platform is doing for this student right now. */
+.ai-working{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.76rem; color:var(--ink-500);
+}
+.ai-working .spark{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--aurora-1);
+  animation:hx-pulse 1.5s ease-in-out infinite;
+}
+@keyframes hx-pulse{
+  0%,100%{opacity:.35; transform:scale(.8)}
+  50%    {opacity:1;   transform:scale(1.15)}
+}
+
+/* Streaming caret for the tutor. */
+.streaming::after{
+  content:"▍"; margin-left:1px; color:var(--aurora-1);
+  animation:hx-blink 1s steps(2,start) infinite;
+}
+@keyframes hx-blink{to{visibility:hidden}}
+
+/* ------------------------------------------------------------- entrance -- */
+/* One short rise on load. Anything longer is noticed, and being noticed is
+   the opposite of the point. */
+@media (prefers-reduced-motion:no-preference){
+  .content > *{animation:hx-rise .34s cubic-bezier(.22,.8,.3,1) both}
+  .content > *:nth-child(2){animation-delay:.04s}
+  .content > *:nth-child(3){animation-delay:.08s}
+  .content > *:nth-child(4){animation-delay:.12s}
+  .content > *:nth-child(n+5){animation-delay:.15s}
+}
+@keyframes hx-rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+/* --------------------------------------------------------------- tables -- */
+.table thead th{
+  background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.35));
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  position:sticky; top:0; z-index:1;
+}
+.table tbody tr:hover{background:rgba(124,156,255,.07)}
+
+/* ----------------------------------------------------------- dark mode --- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --glass-bg:rgba(22,28,58,.78);
+    --glass-bg-soft:rgba(22,28,58,.55);
+    --glass-line:rgba(255,255,255,.10);
+    --glass-edge:rgba(255,255,255,.10);
+    --aurora-alpha:.24;
+
+    --ink-900:#EAEEF8; --ink-700:#C7D0E4; --ink-500:#9AA6C2; --ink-400:#7E8BA8;
+    --line-200:rgba(255,255,255,.12); --line-100:rgba(255,255,255,.07);
+    --surface:#161C3A; --surface-2:#1A2145; --ground:#0D1230;
+  }
+  body{
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(124,156,255,var(--aurora-alpha)), transparent 62%),
+      radial-gradient(900px 520px at 92% 4%,   rgba(255,200,87,calc(var(--aurora-alpha) * .5)), transparent 58%),
+      radial-gradient(880px 680px at 74% 96%,  rgba(91,210,176,calc(var(--aurora-alpha) * .45)), transparent 60%),
+      linear-gradient(180deg,#0C1130 0%, #0F1538 50%, #0B1029 100%);
+    color:var(--ink-900);
+  }
+  body::before{background-image:radial-gradient(rgba(255,255,255,.05) .5px, transparent .5px); opacity:.35}
+  h1,h2,h3,h4{color:#F2F5FF}
+  .topbar{background:rgba(16,21,50,.66)}
+  .card__head{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0))}
+  .input,.select,.textarea,
+  input[type=text],input[type=email],input[type=password],input[type=search],
+  input[type=number],input[type=date],select,textarea{
+    background:rgba(255,255,255,.07); color:var(--ink-900);
+    border-color:rgba(255,255,255,.14);
+  }
+  .input:focus,input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.12)}
+  .btn--ghost{background:rgba(255,255,255,.08); color:var(--ink-900)}
+  .ai-note{
+    background:linear-gradient(135deg, rgba(124,156,255,.18), rgba(22,28,58,.62) 55%, rgba(91,210,176,.14));
+    border-color:rgba(124,156,255,.26);
+  }
+  .table thead th{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02))}
+  .table tbody tr:hover{background:rgba(124,156,255,.10)}
+}
+
+/* ------------------------------------------------- capability fallbacks -- */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .card,.panel,.chat,.table-wrap,.ai-note{background:var(--surface)}
+  .topbar{background:var(--surface)}
+  .sidebar{background:linear-gradient(168deg,var(--navy-900),var(--navy-700))}
+}
+
+@media (prefers-reduced-transparency:reduce){
+  .card,.panel,.chat,.table-wrap,.ai-note,.topbar{
+    -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--surface);
+  }
+}
+
+@media (prefers-contrast:more){
+  :root{--glass-bg:#fff; --glass-edge:rgba(16,21,50,.35)}
+  .card,.panel,.chat,.table-wrap{background:#fff; border-color:var(--glass-edge)}
+}
+
+/* ------------------------------------------------------------- printing -- */
+@media print{
+  body{background:#fff}
+  body::before{display:none}
+  .sidebar,.topbar,.btn,.ai-working{display:none !important}
+  .card,.ai-note{
+    background:#fff; box-shadow:none; border:1px solid #ccc;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    break-inside:avoid;
+  }
+  .content > *{animation:none !important}
+}

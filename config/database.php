@@ -1,0 +1,45 @@
+<?php
+/**
+ * PDO connection factory - single shared handle per request.
+ */
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo instanceof PDO) return $pdo;
+
+    $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
+    try {
+        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ]);
+    } catch (PDOException $e) {
+        error_log('HexMind database connection failed: ' . $e->getMessage());
+        http_response_code(503);
+        die('<h2 style="font-family:system-ui;padding:2rem">HexMind cannot reach the database.</h2>'
+          . '<p style="font-family:system-ui;padding:0 2rem">Start MySQL in the XAMPP control panel, then import '
+          . '<code>sql/schema.sql</code> and <code>sql/seed.sql</code>.</p>'
+          . '<p style="font-family:system-ui;padding:0 2rem">If setup is complete, contact your administrator.</p>');
+    }
+    return $pdo;
+}
+
+/** Fetch-all helper. */
+function q(string $sql, array $params = []): array {
+    $st = db()->prepare($sql); $st->execute($params); return $st->fetchAll();
+}
+/** Fetch-one helper. */
+function q1(string $sql, array $params = []): ?array {
+    $st = db()->prepare($sql); $st->execute($params); $r = $st->fetch(); return $r === false ? null : $r;
+}
+/** Scalar helper. */
+function qv(string $sql, array $params = [], $default = null) {
+    $st = db()->prepare($sql); $st->execute($params); $v = $st->fetchColumn(); return $v === false ? $default : $v;
+}
+/** Execute and return affected row count. */
+function qx(string $sql, array $params = []): int {
+    $st = db()->prepare($sql); $st->execute($params); return $st->rowCount();
+}

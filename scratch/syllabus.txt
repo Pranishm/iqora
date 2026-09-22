@@ -1,0 +1,777 @@
+DETAILED SYLLABI
+DIPLOMA BRANCH -XII
+INFORMATION TECHNOLOGY
+SEMESTER 1
+X24101 PHYSICS
+Vide Department of Mechanical Engineering X24101
+X24102 CHEMISTRY
+Vide Department of Mechanical Engineering X24102
+X24103 BASIC MATHEMATICS
+Vide Department of Mechanical Engineering X24103
+124104 PROBLEM SOLVING AND C PROGRAMMING
+Vide Department of Computer Networking C24104
+1241P1 APPLIED ENGLISH
+Vide Department of Computer Networking C241P1
+X24151 PHYSICS LABORATORY
+Vide Department of Mechanical Engineering X24151
+X24152 CHEMISTRY LABORATORY
+Vide Department of Mechanical Engineering X24152
+124153 PROBLEM SOLVING AND C PROGRAMMING LAB
+Vide Department of Computer Networking C24153
+SEMESTER 2
+X24201 CALCULUS AND ITS APPLICATIONS
+Vide Department of Mechanical Engineering X24201
+124202 APPLIED PHYSICS
+Vide Department of Electrical and Electronics Engineering E24202
+124203 CHEMISTRY OF ELECTRONIC MATERIALS
+Vide Department of Electrical and Electronics Engineering E24203
+124204 TECHNICAL MATHEMATICS
+Vide Department of Electrical and Electronics Engineering E24204
+I242P1 APPLICATION BASED PROGRAMMING IN PYTHON
+2023
+PYTHON PROGRAMMING INTRODUCTION: IDLE -An Interpreter for Python- Python Strings- Relational Operators- Logical Operators- Bitwise Operators- Variables and Assignment Statements- Functions: Built-in Function- input Function-Composition print Function-type Function-round Function-Type Conversion-min and max Functions- pow Function-Random Number Generation- Functions from math Module. (7)
+CONTROL STRUCTURES: Control Structures: if Conditional Statement- Conditional Expression-if-else Conditional Statement if-elif-else Conditional Statement- Nested if-elif-else Conditional Statement-Iteration (for and while Statements)- for Loop- while Loop- Infinite Loop- Nested Loops- break, continue, and pass Statements. (7)
+STRING PROCESSING- RECURSION: Strings: Slicing-Membership-Built-in Functions on Strings: Function count-Functions find and rfind-Functions capitalize, title, lower, upper, and swapcase-Functions islower, isupper,and istitle-Function replace Functions strip, lstrip, and rstrip-Functions split and partition-Function join-Functions isspace, isalpha, isdigit, and isalnum Function startswith and endswith- String Processing- Recursion. (7)
+MUTABLE AND IMMUTABLE OBJECTS: Lists-Functions append, extend, count, remove, index, pop, and insert- map, reduce, and filter Operations on a Sequence- Sets:Set Functions add, update, remove, pop, and clear- union, intersection, difference, and symmetric_difference- Union and Intersection Operation on Lists- Tuples: Functions tuple and zip-Functions count and index- Dictionary:Dictionary Operations-Deletion-Function get,update,copy. (7)
+CLASSES AND OBJECTS: Classes and Objects: Class as Abstract Data Type- Polymorphism- Operator Overloading Function Overloading-Encapsulation, Data Hiding, and Data Abstraction-Static Method-Adding Methods Dynamically- Inheritance: Single Inheritance- Hierarchical Inheritance- Multiple Inheritance- Abstract Methods. (6)
+32
+REFERENCE:
+SheetalTaneja, Naveen Kumar, "Python Programming", Pearson Education, 2021.
+EXERCISES FOR LABORATORY
+Operators
+Write a program that reads three integers a, b, and c. Display the following results using relational andlogical operators: (i) Smallest of the three numbers (ii) Largest of the three integers (iii) Display whether all three numbers are equal (iv) Check whether a orb is divisible by c.
+Write a program that reads two integers and performs the following bitwise operations: (i) AND (ii) OR (iii)Complement
+(iv) Exclusive OR (v) Left Shift of the two integers (vi) Right Shift of the two integers.
+Functions
+Write a program that reads four variables a, b, c, d and implement the following using built-in functions: (i) display the data types of the four variables (ii) minimum and maximum of the four variables (iii) ab(iv) generate a random number between the minimum and maximum value.
+Write a program to read three values namely side, length and breadth. Define the functions to calculate the area of square and rectangle using the values.
+Control Structures
+Write a program using nested if-else statement to read three numbers as input and display the number that is divisible by if none of the numbers are divisible, the message should be printed as "None of the inputs aredivisible".
+Write a program to display the multiplication table from 1 to 10 (up to 10 times) using for loop.
+String Processing and Recursion
+Write a program that reads a string as input and display the reverse of the input string.
+Write a program that reads two numbers as input and compute the greatest common divisor using recursion.
+List
+Write a program to create a list and implement the following list functions (i) append (ii) extend (iii)remove (iv) pop (v) count (vi) index (vii) insert (viii) sort (ix) reverse
+Write a program that takes a list of values as input and return another list without any duplicate values.
+Set
+Write a program to create a set with five elements and perform the following: (i) add (ii) update (iii) remove.
+Write a program to create two sets with five elements each and perform the following: (i) union (ii) intersection (iii) difference (iv) symmetric difference.
+Tuple
+Write a program to create a tuple and perform the following functions: (i) Multiplication (ii) concatenation (iii) length
+(iv) Slicing (v) Min (vi) Max
+Write a program to create a tuple and perform the following functions: (i) Sum (ii) membership operator in tuple (iv) zip
+Dictionary
+Write a program to construct a dictionary and perform the following functions: (i) items (ii) keys (iii) values (iv) clear.
+Write a program to construct a dictionary and perform the following functions: (i) get (ii) copy (iii) update.
+Operator Overloading and Function Overloading
+Write a program to calculate and compare the radius of two circles using operator overloading.
+Write a program to calculate the area of square, rectangle and circle using function overloading.
+Data Abstraction and Inheritance
+Write a program to implement single inheritance.
+Write a program to implement multiple inheritance.
+32
+Total: 64
+124251 APPLIED PHYSICS LABORATORY
+Vide Department of Electrical and Electronics Engineering E24251
+124252 ENGINEERING CHEMISTRY LABOROTARY
+Vide Department of Electrical and Electronics Engineering E24252
+124253 COMPUTER AIDED ENGINEERING GRAPHICS
+0042
+AutoCAD: Introduction to AutoCAD: Geometrical construction: DEVELOPMENT OF SURFACES WITH SECTIONAL VIEW : Sections and sectional views, sections of right regular solids, prisms, pyramids, cylinders and cones, auxiliary views, development of surfaces, development of surfaces of right regular solids prisms, pyramids,-cylinders and cone. (3)
+INTERSECTION OF SOLIDS: Intersection of solids: Intersection of prism versus prism, cylinder versus prism, cylinder versus cylinder and cylinder versus cone. (3)
+ISOMETRIC PROJECTIONS: Isometric projections: Principles of isometric projections, isometric scale, isometric views, conventions. Isometric views of lines, planes, simple and compound solids, isometric views of objects having spherical parts. (3)
+TRANSFORMATION OF PROJECTIONS: Transformation of projections: Conversion of isometric views to orthographic views, conventions for simple objects; Construction of orthographic projections for given isometric projections. (3)
+PERSPECTIVE PROJECTIONS: Perspective projections: Perspective view of points, lines, plane figures and simple solids, vanishing point method and visual ray method. (4)
+16
+REFERENCES:
+N.D. Bhatt & V.M. Panchal," Engineering Drawing "Charotar Publishing House, Gujarat, 48th edition, 2021.
+EXERCISES FOR LABORATORY
+Basic Constructions (i) Triangle (ii) Square
+Basic Construction (iii)Rectangle (iv) Pentagon (v) Hexagon
+Sectional View of Surfaces - For the given specifications, Draw the development of lateral surface of cylinder.
+For the given specifications, Draw the development of lateral surface of cone.
+Intersection of solids-For the given specifications, Draw the projections showing the curves of intersection of cylinder
+For the given specifications, Draw the projections of the prisms showing lines of intersection.
+Isometric Projections-For the given specifications, Draw the isometric view of the object whose orthographic view is given
+For the given specifications, Draw the isometric projection of the combination of the solids.
+Transformation of Projections-For the given specifications, Draw the front view, top view and side view of the object whoseisometric view is given
+For the given specifications, Draw front view, top view and side view of the model.
+48
+Total: 64
+SEMESTER 3
+X24301 STATISTICS AND PROBABILITY MODELS
+Vide Department of Computer Networking C24301
+124302 DATASTRUCTURES AND ITS ALGORITHMS
+4004
+Introduction to Data Structures: Algorithms and Flowcharts, Basics Analysis on Algorithm, Introduction and Definition of Data Structure, Classification of Data, Various types of Data Structure. (10)
+Arrays, Pointers and Strings: Introduction to Arrays, Definition, One Dimensional Array and Multidimensional Arrays, Pointer, Pointer to Structure, various Programs for Array and Pointer. Strings. Introduction to Strings, Definition, Library Functions of Strings. (10)
+Stacks and Queue :- Introduction to Stack, Definition, Stack Implementation, Operations of Stack, Applications of Stack. Introduction to Queue, Definition, Queue Implementation, Operations of Queue, Circular Queue, De-queue and Priority Queue. Linked Lists, Representation and Operations of Linked Lists, Singly Linked List, Doubly Linked List, Circular Linked List. (14)
+Trees, Introduction to Tree, Tree Terminology Binary Tree, Binary Search Tree, Strictly Binary Tree, Complete Binary Tree, Tree Traversal, Graphs, Searching, Sorting and Hashing Graphs: Introduction, Representation to Graphs, Graph Traversals Shortest Path Algorithms. (12)
+Searching and Sorting: Searching, Types of Searching, Sorting, Types of sorting like quick sort, bubble sort, merge sort, selection sort. Hashing: Hash Function, Types of Hash Functions, Collision, Collision Resolution Technique (CRT}, Perfect Hashing. (12)
+58
+Revision and
+Test: 6
+Total: 64
+TEXTBOOKS:
+Y Narasimha Karumanch ,Data Structures And Algorithms Made Easy: Data Structures And Algorithmic Puzzles.5th edition 2023.
+R Venkatesan, S Lovelyn Rose, "Data Structures", Wiley India Private Limited, 2011.
+REFERENCE BOOKS:
+Seymour Lipschutz, "Data structures", McGraw Hill Education (India) Private Limited, 2014
+Dr. GA Vijayalakshmi Pai, "Data Structures and Algorithms: Concepts, Techniques and Applications", Tata McG 2011.
+124303 PRINCIPLES OF DATABASES
+4004
+INTRODUCTION & iRELATIONAL DATABASES: Database applications, purpose, accessing and modifying databases, need for transactions, architecture - users and administrators, data mining, information retrieval. iRelational Databases : relational model, database schema, keys, relational query languages, algebra, tuple and domain calculus example queries, (optional: equivalence of relational calculus and relational algebra). (11)
+SQL & DATABASE DESIGN: Data definition, basic SQL query structure, set operations, nested subqueries, aggregation, null values, database modification, join expressions, views. Database Design: E-R model, E-R diagram, reduction to relational schema, E-R design issues, database integrity, specifying integrity constraints in SQL:unique columns,foreign key, triggers.
+(12)
+RELATIONAL DATABASE DESIGN: features of good design, Functional Dependency theory, decomposition using functional dependency and normal forms, algorithms for decomposition, normal forms, (optional: multi-valued dependency and4thnormalform). (11)
+QUERY PROCESSING & OPTIMIZATION: Overview, measures of query cost, selection, sorting, join processing algorithms nested loops, merge-sort, and hash join, aggregation. Query Optimization: purpose, transformation of relational expressions, estimating cost and statistics of expression, choosing evaluation plans, linear and bushy plans, dynamic Programming algorithms. (12)
+TRANSACTIONS AND OTHER DATABASES: Concept and purpose, ACID properties and their necessity, transactions in SQL. Problems with full isolation and levels of isolation. Other Databases: Parallel Databases: Avenues for parallelism: 1/0 parallelism, interquery, inter-query and intra operation parallelism, databases for multi-core machines. Distributed Databases: Distributed data storage, distributed transactions, commit protocols, concurrency control in distributed databases, heterogeneous and cloud- based databases. (12)
+EXERCISES FOR LABORATORY:
+Installation
+Installation of XAMPP and WAMP servers
+58
+Revision and Test: 6
+Total: 64
+Installation of TOMCAT/ WebSphere/JBoss/GlassFish/ Server.Mean Stack /Smack Stack andconfigurations.
+HTML
+Create a HTML page with three frames with the following alignment:20% on left to show contents of pages 60% in center to show body of page .Remaining on right to show remarks and also Embed Audio and Video into the HTML web page.
+Develop a web page for an online book store (example: [www.amazon.com)](http://www.amazon.com/) with the following tabs: homepage, registration and user login, user profile page, books catalog, shopping cart, payment mode and orderconfirmation.
+Cascading Style Sheet
+Develop a web page to implement inline, internal and external CSS.
+Develop a HTML page that contains a selection box with a list of five countries. When the user selects a country, its capital should be printed next to the list; Add CSS to customize the properties of font styles.
+Java script
+Write a java script program to check whether the first character of a given string is in uppercase or not.
+Design a HTML page using JavaScript that takes a number from one textbox in the range 0-999 and displayit in another text box in words. If the number is out of range, it should be displayed as "Number is out of range" and if it is not a number, it should be displayed as "It is not a number".
+XML
+a)
+b)
+Create an XML document and a database for importing and exporting into/from the database.
+Develop an XML program for a book catalog using CSS to display tile, author, price and year of publication.
+JAX-WS
+Develop a Web Service using JAX-WS for Temperature Conversion.
+Create a Web Service using JAX-RS to invoke client.
+PHP
+Write a PHP program to demonstrate Form Elements (input elements).
+Design and develop dynamic web application using PHP and MySQL as backend for employee data with insert and view operations.
+Angular JS
+Creating a simple hello world application using Angular JS.
+Create an application for bill payment record using AngularJS.
+AJAX
+Create a responsive web page using AJAX to display the user inputs on the same page when a submit button is clicked.
+Create a responsive web page using AJAX for login validation, where the user submits the login credentials. The credentials are checked against the database and if a match is found, a successful login page is returned, otherwise a failure message is displayed to the user.
+JSP and JDBC
+Design a simple web application using JSP for implementing arithmetic operations.
+Design a simple web application using JSP and JDBC for Car showroom Inventory.
+32
+Total: 64
+124351 DATA STRUCTURES AND ITS ALGORITHM LABORATORY
+0042
+Array data structure
+Read n number of values in an array and display it in reverse order
+Program to merge two arrays of same size.
+Linked list
+Program to create and display singly linked list.
+Insert at the beginning of the list
+Inserting at the end
+Delete in the middle
+Delete at the beginning
+Delete at the end
+Stack - Implement stack using array/ Linked list
+Stack application
+Program to reverse a string
+Evaluate a postfix expression using stack
+Queue - Implement queue using array/ Linked list
+Queue application - Round Robin Algorithm
+Trees - Program to implement insert and traversal operation on a binary search tree.
+Sorting
+Insertion sort
+Selection sort
+Searching
+Linear search
+Binary search
+Implementation of hashing function
+124352 DATABASE MANAGEMENT SYSTEM LABORATORY
+0042
+Implement DDL commands of SQI with suitable examples Create
+Alter Drop
+Implementation of DML commands and SQL with suitable example Insert
+Update Delete
+Implementation of different types of functions with suitable examples Number Function
+Aggregate Function Character Function Conversion Function Date Function
+Implementation of different types of operators in SQL Arithmetic Operators
+Logical Operators Comparison Operators Special Operators
+Set Operation
+Implementation of different types of Joins Inner Join
+Outer Join Natural Join
+Implementation of
+Group By & Having Clause Order By Clause
+Indexing
+Implementation of subqueries and views.
+Implementation of database backup and recovery commands.
+Implementation of Rollback, Commit and Savepoint.
+Implementation of PL/SQL and SQL Triggers.
+124353 DIGITAL LOGIC CIRCUIT DESIGN LABORATORY
+Voltage Current Characteristics:
+PN Junction Diode
+Transistors
+Testing of Rectifiers:
+Halfwave
+Full wave
+Verification of Logic Gates:
+AND, OR, NOT and NANO
+NOR, EX-OR and EX-NOR
+Verification of DeMorgan's theorem using Digital Logic Gates:
+(AB)1 = A1 + B1
+(A+B)1= A1 B1
+Conversion of Universal Gates to Logic Gates:
+NANO as NOT/ AND /OR
+NOR as NOT /AND/ OR
+Design and Implementation of:
+Half adder
+Full adder
+Design and Implementation of:
+Half subtracter
+Full subtracter
+Design and Implementation of:
+Binary Code Converter (BCD)
+Seven Segment Display
+Implementation of:
+1:4 Multiplexer
+4:1 De-multiplexer
+Implementation of:
+Synchronous Counter
+Asynchronous Counter
+124354 MOBILE AND LAPTOP TROUBLESHOOTING LABORATORY
+0042
+0021
+Mobile
+Assembling & disassembling
+Assembling & disassembling mobile phones.
+Assembling of Multimedia Computer Systems using Hardware Trainer Board.
+Identification of faults
+Testing of various parts of mobile such as Microphone, Speaker, Ringer and Vibrator with Multimeter.
+Identification of different types of faults in chipsets and processors using Motherboard Trainer kit.
+Touch/display replacement
+Identification and replacement of faulty parts(Touch /Display Replacement)
+Implementing error rectification procedure using CDROM Trainer kit.
+Replacement of mobile components
+Replacement of SIM tray/Memory tray, charging connector pin, battery connector, headset pin and IC.
+Identification of various faults using Mouse & Keyboard Trainer kit.
+Soldering and De-soldering using soldering iron
+Soldering and De-soldering a mobile component using soldering iron (Jumpering).
+Check the working of color LED & LCD Monitor using a Trainer kit.
+Soldering and De-soldering using a blower
+Soldering and De-soldering a mobile component using a blower.
+Identification of various faults using Laser Printer Trainer Kit. Laptop
+Assembling & disassembling
+Assembling & disassembling of Laptops.
+Check the working of Switch mode power supply using a Trainer kit.
+Identification of faults
+Test the various parts of the Laptop, find faults and replace the faulty parts.
+Check the working of UPS using a Trainer board.
+Soldering and De-soldering using soldering iron
+Soldering and De-soldering a Laptop component using soldering iron (Jumpering).
+Troubleshooting common hardware problems in Laptops.
+Software installation & Troubleshooting
+Troubleshooting common software problems in Laptops.
+Installation of OS and anti-virus software.
+SEMESTER4
+124401 CONCEPTS OF OPERATING SYSTEMS
+4004
+INTRODUCTION: Basic Concepts of Operating System- Functions - Operating system structure: System Components, Operating system services, System Programs and System calls, System Structure - Types of Operating System - Case Study: Pitfalls of multitasking. (12)
+PROCESSES AND THREADS: Definition - Process State - Process Control Block - Process Scheduling - Inter- process communication - CPU Scheduling: Scheduling criteria Scheduling Algorithms- Threads- Overview, Multithreading models, Issues in multithreading. (12)
+PROCESS SYNCHRONIZATION AND DEADLOCK: The critical section problem - Synchronization - Mutex locks, Semaphores, Classic problems of synchronization, Critical regions, Monitors; Deadlock - Methods for handling deadlocks, Deadlock prevention, Deadlock avoidance, Deadlock detection, Recovery from deadlock. (12)
+MEMORY MANAGEMENT: Address Binding - Dynamic Loading and Linking - Logical and Physical Address Space - Overlays and Swapping, Paging: Basic Method - Segmentation: Basic Method - Segmentation with paging - Virtual Memory Concepts: Demand Paging - Page Replacement Algorithms. (12)
+STORAGE MANAGEMENT: File Concept - Access Methods - Directory Structure - Allocation Methods - File Protection - 1/0 Management: 1/0 Buffer and its types - Secondary Storage Management: Disk Performance Parameters - Disk structure - Disk scheduling Algorithms - Disk Management- Selecting a Disk scheduling algorithm - Case study: Linux OS. (12)
+58
+Revision and Test: 6
+Total: 64
+TEXTBOOK:
+1. Abraham Silberschatz, Peter Baer Galvin and Greg Gagne, "Operating System Concepts", John Wiley and Sons Inc, 9th Edition, 2018.
+REFERENCE:
+lnderjeet Kauris, Sonam Gupta, "Operating Systems: A Concept - Based Approach", Dream Tech Press, 2020.
+124402 SOFTWARE ARCHITECTURES AND DESIGN
+4004
+INTRODUCTION TO SOFTWARE ARCHITECTURE:-Bridging Requirements and Implementation, Design Guidelines, Software Quality attributes. Software Architecture Design Space. Agile Approach to Software Architecture Design, Models for Software Architecture Description Languages (AOL). (11)
+OBJECT-ORIENTED PARADIGM - Design Principles. Data-Centered Software Architecture: Repository Architecture, Blackboard Architecture. Hierarchical Architecture Main-Subroutine, Master-Slave, Layered, Virtual Machine. Interaction Oriented Software Architectures: Model-View-Controller (MVC), Presentation-Abstraction- Control (PAC). (12)
+DISTRIBUTED ARCHITECTURE: Client-Server, Middleware, Multi-tiers, Broker Architecture - MOM,CORBA Message Broker Architecture- Service-Oriented Architecture (SOA), SOAP, UDDI, SOA Implementation in Web Services, Grid/cloud Service Computing. Heterogeneous Architecture- Methodology of Architecture Decision, Quality Attributes. (12)
+ARCHITECTURE OF USER INTERFACES: containers, case study-web service. Product Line Architectures - methodologies, processes and tools. Software Reuse and Product Lines -Product Line Analysis, Design and implementation, configuration Models. Model Driven Architectures (MDA) -why MDA- Model transformation and software architecture, SOA and MDA. Eclipse modeling framework. (12)
+ASPECT ORIENTED ARCHITECTURES:- AOP in UML,AOP tools, Architectural aspects and middleware Selection of Architectures, Evaluation of Architecture Designs, Case Study: Online Computer Vendor, order processing, manufacture &shipping -inventory, supply chain cloud service Management, semantic web services. (11)
+58
+Revision and Test: 6
+Total: 64
+TEXTBOOKS:
+Essentials of software Architecture , Ion Gorton, Second Edition, Springer-verlag, 2011
+Software Architecture Design Illuminated, Kai Qian Jones and Bartlett Publishers Canada, 201O
+REFERENCE:
+Rajib Mall, "Fundamentals of Software Engineering", Prentice Hall, 5th Edition, 2018.
+124403 OBJECT ORIENTED PROGRAMMING USING JAVA
+4004
+INTRODUCTION: Features of Java-Java and C-Java and C++-Java Development Environment-Simple Java program- Comments-Data types-Variables-Operators-Strings-control statements-Arrays. (10)
+OOPS CONCEPTS AND EXCEPTION HANDLING: Classes, Objects and methods-Inheritance: Single and Multiple inheritance- Packages-Interfaces-Types of exceptions-Built in exceptions : Arithmetic Exception, Array Index Out Of Bounds Exception-User defined exceptions. (12)
+THREADS: Life Cycle of a Thread-Thread creation: by extending Thread class, by implementing Runnable interface - Thread Methods-Thread Exceptions-Thread Priority. (12)
+SWINGS: Features - Swing components: JPanel-JLabel-JButton-JOptionPane- JTextField-JTextArea- JCheckBox JRadioButton- JRadioGroup-JColorChooser- JList-JCombobox -User Interface Design- Event Handling: Action events, Key events, Item events (12)
+JDBC: JDBC architecture- JDBC Drivers- Seven steps to connect JDBC- Importing Java.sq!- packagesLoading and registering the driver- Establishing connection -Creating a statement- Executing the statement- Retrieving the result-Closing the connection and statement. (12)
+58
+Revision and Test: 6
+Total:64
+TEXTBOOKS:
+Patrick Naughton and Herbert Schildt, "JAVA: The Complete Reference", Tata McGraw Hill PublishingCompany Ltd, 11th Edition, 2018.
+Deitel HM and Deitel P.J, "Java: How to Program", Pearson Education, New Delhi, 11th Edition, 2017.
+REFERENCES:
+Cay S Horstmann and Gary Carnell, "Core Java 2 - Volume 1", Prentice Hall of India, 11th Edition, 2020.
+Herbert Schildt, "Java: A Beginner's Guide", McGraw Hill, 8th Edition, 2018.
+Joshua Bloch, "Effective Java", Addison-Wesley.3rd Edition, 2018.
+124404 MACHINE LEARNING AND DATA ANALYTICS
+4004
+INTRODUCTION: Machine Learning Introduction-Applications of Machine Learning-Steps involved in machinelearning- Types of machine learning-Descriptive Statistics-Probability Distributions (Binomia ,Poisson, Normal sampling Distributions (Chi squared, t, F) (11)
+DATA PREPROCESSING, ANALYSIS AND VISUALIZATION: Pre-processing: Mean removal -Scaling -Normalization - Binarization-One Hot Encoding- Label encoding-Data Analysis: loading data set- Dimensions of a data set-basic statistical analysis of a dataset-Data Visualization: Univariate plots-Multivariate plots (11)
+SUPERVISED LEARNING: Classification and Regression-Generalization, Over fitting, and Under fitting- Relation of Model Complexity to Dataset Size-Supervised Machine Learning Algorithms-k-Nearest Neighbors- Linear Models-Naive Bayes Classifiers-Decision Trees-Support Vector Machines-Neural Networks (Deep Learning)-Uncertainty Estimates from Classifiers The Decision Function-Predicting Probabilities-Uncertainty in Multiclass Classification. (12)
+UNSUPERVISED LEARNING: Types of Unsupervised Learning-Challenges in Unsupervised Learning- Dimensionality Reduction, Feature Extraction, and Manifold Learning-Principal Component Analysis (PCA)-Non- Negative Matrix Factorization (NMF)-Manifold Learning with t-SNE-Clustering: k-Means Clustering- Agglomerative Clustering - DBSCAN-Comparing and Evaluating Clustering Algorithms. (12)
+MODEL EVALUATION AND IMPROVEMENT: Cross validation-Grid Search-Simple Grid Search-Grid Search with Cross validation-Evaluation Metrics and Scoring-Metrics for Binary Classification-Metrics for Multiclass Classification-Regression Metrics-Evaluation Metrics in Model Selection- Machine Learning Applications. (12)
+58
+Revision and Test: 6
+Total:64
+TEXT BOOKS:
+Montgomery, Douglas C., and George C. Runger. "Applied Statistics and Probability for Engineers. John Wiley & Sons, 2010
+Kevin P. Murphy, "Machine Learning: A probabilistic perspective",2010
+REFERENCES:
+Ramesh Sharda, Dursun Delon, Efraim Turbal, David King, , "Business Intelligence: A ManagerialPerspective on Analytics", Prentice Hall 2018.
+Thomas W Miller, "Modellind Techniuqes in Predictive Analytics", Pearson,2013
+I244P1 ANIMATION AND VISUAL EFFECTS
+2023
+Introduction to Multimedia: A concise history of multimedia-early multimedia computing-hypermedia and hypertext combining contentfrom various media linear VS interactive multimedia, nonlinear interactive multimedia- kinds of multimedia.
+(6)
+Digital Imaging: Digital image fundamental- components of an image processing system- elements of visual perception- image formation in the eye- uniform quantization- image resolution- representing digital images- spatial and gray- level resolution.
+(6)
+2D Animation: Frames per second- flipping- flicking and rolling- how animation works the basics- how to use a line tester to help your animation- animation straight ahead- key to key animation- animation paper. (7)
+3D Animation: Defining 3D animation- exploring the 3D animation industry- the history of 3D animation.
+Vfx: collecting clones effects- after effects - glow effect - holographic effect .
+REFERENCE:
+Ernest Adams and Andrew Rollings, "Fundamentals of Game Design", Prentice Hall/ New Riders, 2nd Edition, 2019.
+EXERCISES FOR LABORATORY
+Import footage and create composition in after effects.
+Export individual frames from adobe after effects
+Remove image background in adobe photoshop
+Export video from adobe after effects in HD Resolution
+2D to 3D image and adjust its position in 3D space.
+Glow effect to make holographic look and export video
+Chat messenger graphic to shot
+Increase timeline duration and create loop effect
+Import shot and create new sequence
+Force push animation
+(7)
+(6)
+32
+124451 MACHINE LEARNING AND DATA ANALYTICS LABORATORY
+32
+Total:64
+0042
+Installation and configuration of python packages, libraries and tools to set up Machine Learning Environment.
+Implementation of the following basic data analysis techniques on a sample data:
+Loading and listing anentire data set
+Dimensions of a dataset
+Statistical summary of a data set.
+Implementation of the following data preprocessing techniques on a sample dataset
+(i) Mean removal (ii)Scaling (iii) Normalization (iv) Binarization (v) One Hot Encoding (vi) Label Encoding.
+Implementation of the following Data Visualization Techniques on a sample dataset:
+Univariate plots (ii) Multivariate plots.
+Implementation of Na'ive Bayes algorithm on a sample dataset and evaluation of the algorithm usingtraining and test data.
+Implementation of Support vector machines on a sample data set and evaluation of the algorithm using training and test data.
+Implementation of Linear regression on a sample data set and evaluation of the algorithm using trainingand test data.
+Implementation of K-means clustering on a sample dataset and plot the clusters.
+Implementation of Principal Components Analysis (PCA) algorithm on a sample dataset and evaluation of the algorithm.
+Implementation of cross validation on a machine learning algorithm.
+124452 SOFTWARE PRODUCT DESIGN AND TESTING LABORATORY
+0042
+SRS
+Generate software requirement specification for a real time application.
+Validate the above application.
+UML
+Create Use case and Class diagrams for a real time application using UML.
+Create Activity and Sequence diagrams for a real time application using UML.
+Wire Frames
+Design a GUI for a real time application using wire frames (pencil tool), adopt mobile first approach.
+Design a GUI for a real time application, adopt desktop approach.
+GUI Validation
+Validation of GUI objects for input data.
+Validation of blank input entries in GUI objects.
+Test Plan Document
+Create a test plan document for Library management.
+Create a test plan document for Patient registration.
+Test Cases:1
+Develop and validate the test cases for login page.
+Develop and validate the test cases for ATM pin entry.
+Automation Testing
+Testing a Web application using Selenium.
+Testing a web site using various browsers.
+Test Cases:2
+Create test cases for Google search engine using Selenium IDE.
+Create test cases for Bing search engine using Selenium IDE.
+Test Suite
+Create a test suite with at least 4 test cases based on login using Selenium IDE.
+Execute the above test suite.
+Unit Testing
+Perform unit testing for a simple application to make all test cases fail using Junit.
+Perform unit testing for a simple application to make all test cases pass using Junit.
+124453 OBJECT ORIENTED PROGRAMMING USING JAVA LABORATORY
+0 0 42
+Operators and Strings
+Write a program to demonstrate different types of operators in java.
+Write a program to implement various methods supported by String class in java.
+Control Statements and Arrays
+Write a program to demonstrate (i) selection (ii) iteration and (iii) jump statements in java.
+Write a java program to create two-dimensional arrays and implement array operations (i) addition and multiplication (check if the input arrays can be multiplied)
+Constructor
+Write a java program to implement parameterized constructors.
+Write a java program to create a stack and demonstrate stack operations (i) push and (ii) pop.
+Inheritance
+Write a java program to implement single inheritance.
+Write a java program to implement multiple inheritance.
+Packages
+Write java programs to demonstrate method overloading and method overriding.
+Write a java program to implement user-defined packages.
+Interfaces
+Write Java program to (i) implement and (ii) extend interfaces.
+Write a program to demonstrate nested interfaces.
+Exceptions
+Write java programs to demonstrate the following Built-in Exceptions (i) ArithmeticException ArraylndexOutOfBoundsException
+Write a java program to implement user-defined exception.
+Multithreading
+Write java programs to create thread by (i) Implementing Runnable interface and (ii) Extending Thread class.
+Write a java program to implement multithreading.
+Swings
+Write a java program to create a chat frame using java swing components.
+Write a java program to create an online course registration form using event handling.
+(ii)
+a)
+b)
+JDBC
+Write a program to create JDBC connection.
+Write a program to execute a MySQL query in JDBC.
+124454 ADVANCED COMMUNICATION SKILL LABORATORY
+Vide Mechanical Engineering M24354
+SEMESTER 5
+124501 COMPUTER COMMUNICATION NETWORKS AND ADMINSTRATION
+4004
+PHYSICAL LAYER: Uses of Computer Networks: Networks for Companies-Networks for People-Network Hardware (LAN,MAN,WAN,CAN,SAN) -Network Software: Protocol Hierarchies-Design issues for the layers-Interfaces and Services - Connection oriented and Connectionless Services-Reference Model: OSI -TCP/IP- Example Networks - Network Standardization - Metric Units - Guided Transmission Media: Twisted pair - Coaxial Cable - Fibre optic - Wireless transmission.
+(13)
+DATA LINK LAYER AND MEDIUM ACCESS CONTROL SUBLAYER: Error Detection and Correction- Elementary Data link Protocols: Simplex and Stop and wait-Sliding window protocols: One bit, Go Back n-selectiveRepeat-Ethernet-Wireless LANS Broadband wireless-Data link layer switching. (10)
+NETWORK LAYER: Devices-Routing Algorithms Shortest path, flow based, Distance vector, link state, Hierarchical. Routing for Mobile Hosts- network layer in the Internet: IP Protocol-IP address-subnets-Internet Control Protocols- OSPF, BGP, MobilelP,CIDR. (11)
+TRANSPORT LAYER: Transport Service-Elements of Transport Protocols: Addressing, establishing a connection, releasing a connection, flow Control and Buffering, Multiplexing-A simple Transport Protocol-UDP- TCP. (10)
+APPLICATION LAYER : Application Protocols: DNS-Distribution of Name Space-DNS in the Internet-Remote logging Electronic Mail: SMTP,POP & IMAP-FTP-WWW and HTTP Architecture-Overview of SNMP-Concept Management components
+- SNMP PDUs- multimedia networks- recent trends in networking: an overview(social networking, atomization, orchestration, monitoring and analysis tools, integrated managed infrastructure for networks(hybrid cloud and loT) . (14)
+TEXTBOOKS:
+Andrew S Tanenbaum and David Wetherall, "Computer Networks", Pearson, 2017.
+58
+Revision and Test: 6
+Total: 64
+Behrouz A Forouzan, "Data Communications and Networking", Tata McGraw Hill Publishing Companyltd, 2017
+REFERENCES:
+Kurose and Ross, "Computer Networking: A top-down approach", Pearson, 2017.
+Harry L Peterson and Bruce S Davie, "Computer Networks: A System approach", Morgan Kaufman, SthEdition, 2016.
+William Stallings, "Data and Computer Communication", Prentice Hall, 2017.
+124502 CLOUD COMPUTING AND SECURITY
+4004
+INTRODUCTION: Cloud computing - definition -History of cloud computing: ClienUServer computing, Peer-to-Peer computing, Distributed computing- Grid Vs Cloud computing - Prosand Cons of cloud computing - Cloud computing services: Saas, PaaS, Haas - Applications:Storage - Database services - Hyper visor applications. (10)
+ORGANIZATION AND CLOUD COMPUTING: Applications suitable for cloud computing -Benefits - security benefits - Cloud architecture: Virtualization - virtualization types - Cloud Hardware and Infrastructure : Clients - Mobile , Thin and Thick - Cloud Vendors and their services. (12)
+CLOUD COMPUTING COMPONENTS: Security: Data leakage - Offloading work - Logging- Forensics - Development - Auditing - Compliance - SSL VPN - Security practices - Network: Basic Public Internet - Accelerated Internet - Cloud Providers
+- Cloud Mapping. (12)
+ACCESSING THE CLOUD: Cloud File System: Hadoop Architecture - Map Reduce Programming - Platforms: Web Application Framework- AJAX and Python Django - WebHosting Service: Amazon EC2, Masso - Proprietary Methods: Microsoft"s Azure, Salesforce.com - Cloud Storage: Cloud Storage Providers -Amazon Simple Storage Service, BigTable. (12)
+CLOUD SECURITY APPLICATION DEVELOPMENT: Cloud Security: Risks, privacy andprivacy impacts assessments; Multi tenancy issues, OS- Virtualization system-specific attacks: Technologies for virtualization-based security enhancement, legal, Application creation using Google App Engine, Microsoft windows Azure. (12)
+TEXTBOOKS:
+58
+Revision and Test: 6
+Total: 64
+Rajkumar Buyya, Christian Vecchiola, S. ThamaraiSelvi, -Mastering Cloud Computingll, Tata Mcgraw Hill,2013.
+Rilling house, John W., and James F. Ransome, -Cloud Computing: Implementation, Management and Securityll, CRC Press, 2017.
+REFERENCES:
+James Murty, "Programming Amazon web services: S3 EC2 SQS FPS and Simpledb", Shroff Publishers and Distributors,2011.
+Michael Miller, "Cloud computing", Pearson Education, 2011.
+Roger Jennings, "Cloud Computing with the Windows Azure Platform", Wiley India Edition, 2012.
+I245P1 AUTOMATION USING INTERNET OF THINGS
+2023
+Introduction to Internet of Things: Definition and Characteristics of loT, Sensors, Actuators, Physical Design of loT- loT Protocols, loT communication models, loT Communication APls, loT enabled Technologies -Wireless Sensor Networks, Cloud Computing, Embedded Systems, loT Levels and Templates, Domain Specific loTs-Home, City ,Environment, Energy, Agriculture and Industry. (6)
+loT and M2M: Software defined networks, network function virtualization, difference between SON and NFV for loT, Basics of loT System Management with NETCOZF, YANG- NETCONF, YANG, SNMP NETOPEE. (6)
+loT Physical Devices and Endpoints: Introduction to Arduino and Raspberry Pi- Installation, Interfaces (serial, SPI, I2C), Programming - Python program with Raspberry Pl with focus on interfacing external gadgets, controlling output, reading input from pins. (7)
+Controlling Hardware: Connecting LED, Buzzer, Switching High Power devices with transistors, Controlling AC Power devices with Relays, Controlling servo motor, speed control of DC Motor, unipolar and bipolar Stepper motors Sensors- Light sensor, temperature sensor with thermistor, voltage sensor, ADC and DAC, Temperature and Humidity Sensor DHT11, Motion Detection Sensors, Wireless Bluetooth Sensors, Level Sensors, USB Sensors, Embedded Sensors, Distance Measurement with ultrasound sensor. (7)
+loT Physical Servers and Cloud Offerings: Introduction to Cloud Storage models and communication APls Webserver Web server for loT, Cloud for loT, Python web application framework Designing a RESTful web API. (6)
+32
+REFERENCE:
+Neil Cameron, "Electronics Projects with the ESP8266 and ESP32: Building Web Pages, Applications, and WiFi Enabled Devices", first edition, Apress, 2020.
+EXERCISES FOR LABORATORY
+Interface LED with ESP32 and execute a program to turn on LED for 1 sec after every 2 sec.
+Display temperature and humidity using DHT11 sensor.
+Interface motor with relay using ESP32 and execute a program to turn on motor when push button is pressed.
+Interface push button with ESP32 and write program to turn ON Buzzer when push button is pressed.
+Interface OLEO with ESP32 and execute a program to print temperature and humidity reading on it.
+Interface Bluetooth with ESP32 and execute a program to send data to smart phone using Bluetooth.
+Execute a program on ESP32 to (i) upload and (ii) retrieve data to Thing speak cloud.
+Execute a program on ESP32 to (i) publish and (ii) subscribe data to MQTT broker.
+GPS Module programming with ESP32.
+Execute a program to create (i) TCP server and (ii) UDP server on ESP32 and respond with humidity data toclient when requested.
+32
+Total: 64
+124551 COMPUTER COMMUNICATION NETWORKS AND ADMINISTRATION LABORATORY
+0042
+Basics
+Write a C Program to implement Bit Stuffing & Destuffing for data link layer using framing method.
+Write a C Program to implement Character Stuffing & Destuffing for data link layer using framing method.
+IP and Error Deduction
+Write a program to determine if the IP address is in Class A, B, C, D, or E.
+Write a program for error detecting code using CRC-CCITT (16-bits).
+Protocol
+Implementation and study of Stop and Wait protocol.
+Implementation and study of Go back N and Selective Repeat protocols.
+Network Commands
+Experiment with Different types of Networking Commands used in Linux operating systemenvironment.
+Experiment with Different types of Networking Commands used in Windows operating systemenvironment.
+Crimping
+Construct a straight through cable to connect computer to the Switch/Hub for establishing network between two dissimilar devices.
+Construct a cross cable to connect computer to another computer for establishing network between two similar devices.
+Network Interface Card & Wireless Network Interface Card
+Install Network Interface Card and configure IP address to connect two systems.
+Install Wireless Network Interface Controller and configure IP address to connect two systems.
+File Transfer Protocol & Printer Service
+Configure FTP server on windows server in LAN to share Files between two systems.
+Install Print server in a LAN and share the printer in a network domain as shared resource.
+Topology
+Design & Simulation of Star Topology using Packet Tracer.
+Design & Simulation of Mesh Topology using Packet Tracer.
+Routing
+Implement Static Routing concept in a small network to add route manually with IP route command using Packet Tracer.
+Implementation of Dynamic/Interior/Exterior Routing (RIP, OSPF, BGP) using Packet Tracer.
+Packets
+Simulation of a three-node point-to-point network with a duplex link between network device to find the number of packets dropped by setting the queue size and vary the bandwidth using NS228/OPNET.
+Simulation of an Ethernet LAN using N nodes and set multiple traffic nodes and plot congestion windowfor different source/destination NS228/OPNET.
+124552 CLOUD COMPUTING AND SECURITY LABORATORY
+0042
+Cloud of cloud Saas
+Create a word document of class time table and store locally on cloud in.doc and .pdf format.
+Prepare a PPT on cloud computing with respect to introduction, models, services and architecture.
+Paas
+Write a Google app engine program to generate n even numbers and deploy in Google cloud.
+Develop a Google app engine program to validate user; create a database named "login"(username, password)in MySQL and deploy in cloud.
+Installation
+Install Virtual box/VMware Workstation with different flavors of Linux or Windows OS on top of Windows? or8.
+Installation and creation of private cloud using Eucalyptus or Open Nebula or equivalent to set up the cloud.
+Virtualization: Working with Turbo C
+Install Turbo C in guest OS and execute C program:
+C Program to find factorial of a given number.
+C Program to convert string from upper case to lower case.
+Virtualization
+Model and simulate the virtual machine migration based on certain conditions from one node to the other.
+Install storage controller and interact with ii.
+HADOOP
+Install Hadoop single node setup.
+Develop a simple Hadoop application called Word Count. It counts the number of occurrences of each word in agiven input set.
+Develop Hadoop application to count number of characters in a given word and each character frequency.
+TryStack
+Find a procedure to launch virtual machine using TryStack.
+Create a Network topology OpenStack and Launch the network Instance.
+CloudSim
+Install CloudSim along with necessary package to run a cloud application.
+Simulate the Data centre Broker of Dynamic Scheduling using Cloudsim.
+Putty
+Establish an AWS account. Use the AWS Management Console to launch an EC2 instance and connect to it.
+Establish "window Instance" using Linux Client Operating System and login to EC2 Instance using Putty.
+Web Hosting Service
+Create Virtual Machine in Microsoft Azure.
+Develop a Windows Azure Hello World application.
+Web Application
+Create a Cloud based web application to implement an online cart for adding and deleting items.
+Create a warehouse application
+124553 MINI PROJECT
+SEMESTER 6
+124601 CYBER SECURITY AND FORENSICS
+0084
+4004
+BASICS OF DIGITAL SECURITY,: Protecting personal computers and devices, protecting devices from Virus and Malware, Identity, Authentication and Authorization, need for strong credentials, keeping credentials secure, protecting servers using physical and logical security, World Wide Web (www), the Internet and the HTTP protocol, security of browser to web server interaction. (10)
+NETWORKING BASICS: (home network and large-scale business networks), Networking protocols, Security of protocols, sample application hosted on-premises. (12)
+CYBER-ATTACKS: Application security (design, development and testing), operations security, monitoring, identifying threats and remediating them, Principles of data security - Confidentiality, Integrity and Availability, Data Privacy, Data breaches, preventing attacks and breaches with security controls, Compliance standards, Computer Ethics. (12)
+COMPUTER FORENSICS: Definition and Cardinal Rules, Data Acquisition and Authentication Process, Windows Systems FAT12, FAT16, FAT32 and NTFS, UNIX file Systems, mac file systems, computer artifacts, Internet Artifacts, OS Artifacts and their forensic applications. (12)
+FORENSIC TOOLS AND PROCESSING OF ELECTRONIC EVIDENCE: Introduction to Forensic Tools, Usage of Slack space, tools for Disk Imaging, Data Recovery, Vulnerability Assessment Tools, Encase and FTK tools, Anti Forensics and probable counters, retrieving information, Process of computer forensics and digital investigations, processing of digital evidence, digital images, damaged SIM and data recovery, multimedia evidence, retrieving deleted data: desktops, laptops and mobiles, retrieving data from slack space, renamed file, ghosting, compressed files. (12)
+58
+Revision and Test: 6
+Total :64
+TEXT BOOKS
+Sammons, John, and Michael Cross. The basics of cyber safety: computer and mobile device safety made easy.Elsevier, 2016.
+C. Altheide& H. Carvey Digital Forensics with Open Source Tools, Syngress, 2011. ISBN: 9781597495868.
+REFERENCES:
+Charles P. Pfleeger, Shari Lawrence, Pfleeger Jonathan Margulies; Security in Computing, Pearson Education Inc 5th Edition, 2015
+Brooks, Charles J., Christopher Grow, Philip Craig, and Donald Short Cybersecurity essentials. John Wiley & Sons, 2018
+124602 AUGMENTED AND VIRTUAL REALITY
+4004
+FUNDAMENTALS OF VIRTUAL REALITY: Fundamental Concept and Components of Virtual Reality-Primary Features History and Evolution of Virtual reality-Benefits of Virtual Reality- 3D Computer Graphics: Basic transformations and projections-2D and 3D curve space- Geometric Transformations-Modelling transformations-.Generic VR system: Introduction, Virtual environment, Computer environment, VR technology, Model of interaction, VR Systems. (12)
+VISUAL COMPUTATION INVIRTUALREALITY: Animating the Virtual Environment: Introduction, The dynamics of numbers, Linear and Nonlinear interpolation, the animation of objects, linear and non-linear translation, shape & object in betweening, free from deformation, particle system. Physical Simulation: Introduction, Objects falling in a gravitational field, Rotating wheels, Elastic collisions, projectiles, simple pendulum, springs, Flight dynamics of an aircraft (12)
+AUGMENTED ANDMIXEDREALITY: Taxonomy, technology and features of augmented reality, difference between AR and VR, Challenges with AR, AR systems and functionality, Augmented reality methods, visualization techniques for augmented reality, wireless displays in educational augmented reality applications, mobile projection interfaces, marker-less tracking for augmented reality, enhancing interactivity in AR environments, evaluating AR systems. (12)
+MULTIPLE MODELS OF 1/0 INTERFACE INVIRTUALREALITY: Human factors: Introduction, the eye, the ear, the somatic senses - VR Hardware: Introduction, sensor hardware, Head-coupled displays, Acoustic hardware, lntegratedVRsystems VRSoftware:Introduction, Modellingvirtualworld,Physicalsimulation,VRtoolkits,Introduction to VRML, Input -- Tracker, Sensor, Digital Glove, Movement Capture, Video-based Input, 3D Menus & 3DScanner etc. Output - Visual /Auditory/ Haptic Devic. (12)
+APPLICATION OF VR INDIGITALENTERTAINMENT:VR Technology in Film & TV Production - VR Technology in Physical Exercisesand Games. Demonstration of Digital Entertainment by VR. (10)
+TEXT BOOKS:
+Paul Mealy, "Virtual and Augmented Reality", John Wiley & Sons Inc, 2018.
+Burdea G. C., P. Coffet,"Virtual Reality Technology", Wiley-IEEE Press, 2nd Edition, 2016.
+58
+Revision and Test: 6
+Total 64
+REFERENCES:
+Alan B. Craig, "Understanding Augmented Reality, Concepts and Applications", Morgan, 2016.
+Jonathan Linowes, KrystianBabilinski, "Augmented Reality for Developers", Pack! Publishing, 2017.
+Dieter Schmalstieg, Tobias Hollerer, "Augmented Reality: Principles and Practices", Addison-Wesley Professional, 2016.
+I246P1 AUTONOMOUS SYSTEM DESIGN USING DRONE
+2023
+UAV Systems: UAV/Drone Basics, Aerodynamic Effect &amp; Controls, UAV Aspect Ratio, Avionics Systems, Fabrications - Glider, V Tail UAV, Hovercraft, Calibration and Binding, Balancing. (6)
+UAV/DRONE Design & Testing : Aspect Ratio Design, Wing and Tail Configuration Fabrication, Control Systems, UAV Testing Methods, Drone Fabrication, Drone Programming, Calibration &amp; Gaining, UAV/Drone Testing Methods
+(6)
+UAV/Drone Artificial Intelligence Systems: Unmanned Aerial Systems-UAS, Drone Intelligent Modes, Smart Modes, Payload Systems, FPV Systems, UAV/Drone Application 5 Sensors Programming. (7)
+Satellite Communication : Satellite Basics, Governing Laws, Atmospheric Systems, Solar Systems, Satellite Orbit Perturbations, Launch Vehicles, Pico/Femto Satellite Fabrication using Arduino UNO & DH11,Atmospheric Pressure Sensor, Communication Systems. (7)
+Artificial intelligence: Industrial Automation: Basics Industrial Automation, Industry Developments 4.0, Micro controllers, Data Transmission System, Microcontroller Programming - Arduino, Sensor Programming - LED, Touch, Traffic Light, Weather DHT11, Air Quality MQ135, Sensor Data Output, Library Upload using Arduino IDE. (6)
+32
+EXCERCISES FOR LABORATORY
+Payload and Weight Estimation.
+Fixed Wing UAV Frame and Avionics Components Assembling.
+Calibration and Estimation of Motor"s Thrust with Various ESCs and Propellers
+UAV Control Testing & Trimming Procedure using Transmitter and Servo.
+Lithium Polymer Battery Testing, Balancing and Maintenance.
+RC Transmitter Resetting, Calibration and Frequency Binding.
+Propeller Balancing Procedure.
+Fixed Wing UAV Centre of Gravity Calculation and Balancing.
+Drone Base and Avionic components assembling in Quadcopter Configuration.
+Drone Flight Controller Programming and Calibration (KK 2.1.5).
+124651 CYBER SECURITY TOOLS LABORATORY
+0042
+Implement the following Attack:
+Dictionary Attack
+Brute Force Attack
+Installation of Wire shark, TCP durnp, etc and observe data transferred in client server communication using UDP/TCP and identify the UDP/TCP datagram.
+Installation of rootkits and explore the various options available in it.
+Perform an Experiment to Sniff Traffic using ARP Poisoning.
+Demonstrate intrusion detection system using any tool (snort or any other s/w).
+Display Live Forensics Case Investigation using Autopsy.
+Show experimental method to Recover Deleted Files using Forensics Tools
+Indicate the procedural method to View Last Activity of Your PC and Extracting Browser Artifacts.
+Display the steps for hiding and extract any text file behind an image file/ Audio file using Command Prompt.
+Show the procedure to extract Exchangeable image file format (EXIF) Data from Image Files using Exifreader
+124652 AUGMENTED AND VIRTUAL REALITY LABORATORY
+0042
+1.
+Installation of AR software and import the necessary assets for the software.
+2.
+Design and development of the architecture of a house using Virtual Reality.
+3.
+Design and development of CRO based experiment using Virtual Reality.
+4
+Implementation of qualitative analysis in chemistry using Virtual Reality.
+5
+Demonstrate the assembly and disassembly using Virtual Reality.
+6.
+Design and demonstrate human anatomy using Virtual Reality.
+7.
+Design and simulation of blood circulation in heart.
+8.
+Design and simulation of Fight/Vehicle/Space Station.
+9
+Design of an Electronic circuit using Virtual Reality for given basic electronic components.
+10.
+Design and development of Virtual class room with multiplayer.
+124653 PROJECT WORK
+0084
+ELECTIVE COURSES
+I24E01 ARTIFICIAL INTELLIGENCE AND EXPERT SYSTEMS
+4004
+INTRODUCTION: Definition of Al - Intelligent Agents: Agents and environment- Rationality - the nature of environment - the structure of agents - Problem solving: Problem solving agents - Searching for solution - Uninformed search strategies - Problem solving methods - Hill Climbing - Depth first and Breath first. (12)
+REPRESENTATION OF KNOWLEDGE : Knowledge representation -Ontological engineering - Categories and objects - Actions, situations, and events - Mental events and mental objects - The Internet shopping world - Reasoning systems for categories - Reasoning with default information - Truth maintenance systems - Knowledge representation using Predicate logic
+- Structured representation of knowledge. (12)
+KNOWLEDGE INFERENCE: - Knowledge-based agents - first-order logic - Knowledge engineering in first- order logic - Introduction to Inference: Forward chaining - Rule value approach - Fuzzy reasoning - Certainty factors - Bayesian Theory - Bayesian Network-Dempster - Shafer theory. (12)
+PLANNING: Planning: The problem; Planning with state-space approach; Planning graphs; Planning with propositional logic - Basic plan generation systems - Strips - Advanced plan generation systems - K strips - Strategic explanations - Learning Machine learning - adaptive Learning. (12)
+EXPERT SYSTEMS: Expert systems - Architecture of expert systems, Roles of expert systems - Knowledge Acquisition Meta knowledge, Heuristics. Typical expert systems - MYCIN, DART, XOON, Expert systems shell. (10)
+58
+Revision and Test: 6
+Total: 64
+TEXTBOOKS:
+Stuart J. Russell and Peter Norvig,"Artificial Intelligence: A Modern Approach",Pearson Publication, 4thEdition, 2020.
+David L. Poole and Alan K. Mackworth, "Artificial Intelligence: Foundations of Computational Agents", Cambridge University Press, 2nd Edition, 2017.
+REFERENCES:
+Vishwajit K Barbudhe, "Introduction to Artificial Intelligence and Expert Systems", Notion Press, 2020.
+Ela Kumar, "Artificial Intelligence", Dreamtech Press, 2020.
+David L. Poole and Alan K. Mackworth, "Artificial Intelligence: Foundations of Computational Agents", Cambridge University Press, 2nd Edition, 2017.
+124E02 FULL STACK DEVELOPMENT
+4004
+WEB DEVELOPMENT BASICS: Web development Basics-HTML&Web servers Shell-UNIX CLI Versioncontrol - Git &Github HTML, CSS. (12)
+FRONTEND DEVELOPMENT: Javascript basics OOPS Aspects of JavaScript Memory usage and Functions inJS AJAX for data exchange with server jQuery Framework jQuery events, UI components etc. JSON data format. (12)
+REACT JS: Introduction to React React Router and Single Page Applications React Forms, Flow Architecture andIntroduction to Redux More Redux and Client-Server Communication. (12)
+JAVA WEB DEVELOPMENT: JAVA PROGRAMMING BASICS, Model View Controller (MVC) Pattern MVC Architecture using Spring RESTful API using Spring Framework Building an application using Maven (12)
+DATABASES & DEPLOYMENT: Relational schemas and normalization Structured Query Language (SQL) Datapersistence using Spring JDBC Agile development principles and deploying application in Cloud (10)
+58
+Revision and Test: 6
+Total: 64
+TEXTBOOKS:
+EricBush, "Full-StackJavaScript Development: Develop.Test and Deploy with Mongodb, Express, Angular and Node on AWS",Red Sky Publications, 2016.
+AzadMardan,"FullStackJavaScript:LearnBackbone.js,Node.jsandMongoDB"Apress,2018.
+REFERENCES:
+NicholasC.Zakas,"Professional JavaScriptfor WebDevelopers", JohnWiley& Sons, lnc.,ThirdEdition,2012.
+RobinNixon,"LearningPHP,MySQL,JavaScript,CSS&HTML5:AStep-By Step Guide to Creating Dynamic Websites", O" Reilly Media, lnc.,2015.
+124E03 DEVOPS
+4004
+Introduction to DevOps - Version Control Systems - Continuous Integration, Continuous Deployment, and Build Tools - Software and Automation Testing Frameworks -Configuration Management Tools - Containerization with Docker - Continuous Monitoring - Need of Cloud in DevOps - Practice Projects. (10)
+Git Basic - Getting started with Git - Remote Repositories - Branching, Merging, and Rebasing in Git - BitBucket and GitLab - GitPlugin with IDE. (12)
+Continuous Integration & Continuous Delivery With Jenkins - Getting Started With Jenkins Lesson 04 - Cl & CD Pipeline With Jenkins, Gradle & Artifactory - Cl & CD Pipeline With Jenkins & Maven - Manage Relational Database Schema With Jenkins And Sqitch - Operational Considerations For Jenkins. (12)
+Understanding Docker - Docker CE on Linux Platform - Docker Networking - Docker Images - Docker Storage and Volumes
+- Docker Compose - Orchestration Docker Swarm - Universal Control Plane. (12)
+Kubernetes Overview - Setup Kubernetes - Kubernetes Concepts - YAML Introduction - Kubernetes Concepts - PODs, ReplicaSets, Deployments - Networking in Kubernetes - Services - Microservices Architecture. (12)
+TEXTBOOK:
+58
+Revision and Test: 6
+Total: 64
+1. Gene Kim (Author), Jez Humble (Author), Patrick Debois (Author), John Willis (Author), The Devops Handbook: How to Create World-Class Agility, Reliability, & Security in Technology Organizations Paperback, 30 November 2021.
+REFERENCE:
+Jennifer Davis ,Ryn Daniels ,"Effective DevOps: Building a Culture of Collaboration, Affinity, and Tooling at Scale" Paperback-by, January 2016
+124E04 DATA VISUALIZATION AND PRESENTATION
+4004
+Introduction to Data Visualization : Overview of data visualization , Data Abstraction - Task Abstraction - Analysis: Four Levels for Validation- Visualization Techniques Scalar and Point techniques (10)
+Visualization Techniques :Color maps - Contouring - Height Plots - Vector visualization techniques - Vector properties - Vector Glyphs -Vector Color Coding - Matrix visualization techniques Visual Analytics (12)
+Visual Analytics: Visual Variables- Networks and Trees - Map Color and Other Channels- Manipulate View- Heat Map Module Visualization Tools & Techniques ,Introduction to various data visualization tools: R -basics, Data preprocessing, Statistical analysis, Plotly and ggplot library, Tableau, D3.js, Gephi. (12)
+Diverse Types of Visual Analysis: Time- Series data visualization - Text data visualization - Multivariate data visualization and case studies- Visualization of Streaming Data-Best practices of Data Streaming, processing streaming data for visualization, presenting streaming data. (12)
+Geo Spatial Visualization Chloropleth map, Hexagonal Binning, Dot map, Cluster map, cartogram map Visualization Dashboard Creations - Dashboard creation using visualization tools for the use cases: Finance-marketing-insurance-healthcare etc. (12)
+58
+Revision and Test: 6
+Total: 64
+TEXT BOOKS:
+Aragues, Anthony. Visualizing Streaming Data: Interactive Analysis Beyond Static Limits. O'Reilly Media, Inc. 2018
+Tamara Munzer, Visualization Analysis and Design, CRC Press 2014.
+REFERENCES:
+Christian Toninski, Heidrun Schumann, Interactive Visual Data Analysis, CRC press publication,2020
+Dr.Chun-hauh Chen, W.K.Hardle, A.Unwin, Handbook of Data Visualization, Springer publication, 2016.
+Alexandru C. Telea, Data Visualization: Principles and Practice, AK Peters, 2014
+124E05 METAVERSE
+4004
+INTRODUCTION TO METAVERSE FUNDAMENTALS: Metaverse evolution, Metaverse importance and characteristics, The interdisciplinary nature of the Metaverse, Metaverse opportunities and risks, Computer-mediated communication. Avatar mediated communication. The seven layers of Metaverse: Experience, Discovery, Creator economy, Spatial, computing, Decentralization, Human interface, Infrastructure. (12)
+METAVERSE TECHNOLOGIES:AR/VR/MR/XR,3D reconstruction,Game engines,Smart glasses, wearables, haptic devices, headsets and headwear, Blockchain, smart contracts, tokens, NFTs,Cryptography,Artificial lntelligence(Al),lnternet of Things (loT),Edge computing and 5G, 6G (10)
+DESIGN THEORIES AND PRACTICES: Social presence and co-presence, Motion sickness and cybersickness, Uncanny valley,Sense of self- location, sense of agency and sense of body ownership,Universal simulation principle. (12)
+PROTOTYPING,EVALUATION: Techniques (qualitative and quantitative),Tools and technologies for Metaverse UX and Ul,Tools and services for avatar systems, Spatial user interface design, Technologies and devices for human computer interaction in Metaverse (12)
+METAVERSE AND CYBERSECURITY: Social engineering attacks, Data thefl,Decentralization vs vulnerabilities,Cybersecurity risks in Metaverse: process, people, technology, Best practices for preventing cyberattacks in Metaverse,Risk assessment and mitigation, Physical security, Data encryption, Controlled access, Protect outbound data, Implementing cybersecurity in the Metaverse: Platform owners, Property owners/renters, Consumers/users. (12)
+58
+Revision and Test: 6
+Total: 64
+TEXT BOOKS:
+Mathew Ball, M , "The Metaverse and How It Will Revolutionize Everything", Liveright, 2022.
+Bert Convy," Metaverse For Beginners: Your Definitive Handbook To The New Digital Revolution" ,30 March 2022.
+REFERENCE:
+Terry Winters ,"The Metaverse", Independently published,202.
+124E06 SOCIAL MEDIA MARKETING AND AUTOMATION TOOLS
+4004
+SOCIAL MEDIA FUNDAMENTALS: Social media and customer engagement: The social feedback cycle-The social web and engagement- The operations and marketing connection-social interactions-customer relationships- outreach and influencer relations-social business and measurements-The social business ecosystem. (14)
+SOCIAL TECHNOLOGY, BUSINESS DECISIONS AND METRICS: Creating a social business-understanding conversations social CRM and decision support-social analytics-knowing influencers-web analytics-business analytics-essential do's and don"ts in social business-best practices in social business. (12)
+SOCIAL BUSINESS BUILDING BLOCKS: Engagement on the social web: Engagement as a customer activity-engagement as a business activity-extended engagement-Social CRM and business design-Building a social CRM program. (10)
+SOCIAL OBJECTS AND SOCIAL GRAPH: Social objects-building on existing social objects-creating new social objects social objects in business-Social graphs: social graphs in business-measure social graphs-social applications drive engagement. (10)
+SOCIAL MEDIA MARKETING PRACTICES: Social media market share-Engagement Vs marketing-FamousSocial media platforms-Niche networks-proprietary networks-blogging-Advertising and Promotion-Social media campaigns-Social Ad budget-goals and tests-measure results and rebalance-combating social media fatigue-Promotion and earned media-Case study: Face book advertising-Twitter advertising. (12)
+58
+Revision and Test: 6
+Total: 64
+TEXTBOOKS:
+Aleksej Heinze ,Gordon Fletcher, Tahir Rashid, Ana cruz ," Digital and Social Media Marketing, Routledge, 2020.
+Dave Evans, Jake Mckee, "Social Media Marketing: The Next Generation of Business Engagement", Wiley lndiaPvt. Ltd., 2011.
+REFERENCES:
+Tracy L. Tuten, Michael R. Solomon, "Social Media Marketing", SAGE Publications, 2020.
+Shiv Singh, "Social Media Marketing for Dummies", John Wiley and Sons Publications, 2020.
+Gail Z Martin, "The Essential Social Media Marketing Handbook: A New Roadmap for Maximizing Your Brand, Influence and Credibility", Rupa Publications, 2018.

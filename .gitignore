@@ -1,0 +1,22 @@
+# Local overrides
+config/local.php
+
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+
+# Runtime
+uploads/*
+!uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Scratch
+_preview_*.html
+*.log
