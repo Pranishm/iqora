@@ -28,6 +28,8 @@ function db(): PDO {
 
     try {
         $pdo = new PDO($dsn, DB_USER, $dbPass, $options);
+        // Aiven enables strict ANSI SQL modes by default, which breaks double-quoted string literals in the existing codebase.
+        $pdo->exec("SET SESSION sql_mode = REPLACE(@@sql_mode, 'ANSI_QUOTES', '')");
     } catch (PDOException $e) {
         error_log('IQORA database connection failed: ' . $e->getMessage());
         http_response_code(503);
