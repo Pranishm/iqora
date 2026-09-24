@@ -1,4 +1,4 @@
-# HexMind — AI-based Smart Adaptive Learning Platform
+# iqora Private — AI-based Smart Adaptive Learning Platform
 
 Detects individual, **topic-level** learning gaps and automatically delivers a personalized
 learning path for every student.
@@ -21,7 +21,7 @@ Built for XAMPP (PHP 8.1 + MariaDB/MySQL). No Composer or Node build step — cl
 /Applications/XAMPP/xamppfiles/bin/php sql/demo_activity.php
 ```
 
-Then open **http://localhost/HexMind/**.
+Then open **http://localhost/iqora/Private/**.
 
 If your MySQL root account has a password, set it in `config/config.php` (`DB_PASS`).
 
