@@ -114,13 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (result.success) {
-                // For Stage 1, we redirect to the original PHP dashboard which is proxied
-                // Wait! If only /api/* is proxied, the dashboard must also be .html!
-                // We'll address that in the next stage. For now, redirect to the old PHP page 
-                // BUT it will only work if Vercel routes it. Wait, Vercel no longer proxies it.
-                // We will have to navigate directly to Render for the dashboard until Stage 3 is done.
-                // Actually, let's keep it purely on Render for now, so:
-                window.location.href = 'https://iqora.onrender.com/' + result.redirect; 
+                // Navigate to Vercel student dashboard instead of Render
+                window.location.href = '/student/dashboard.html'; 
             } else {
                 flashContainer.innerHTML = `<div class="alert alert--error" role="alert"><span>${result.message}</span></div>`;
                 submitBtn.disabled = false;

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · IQORA</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/workspace.css">
+<style>
+.dashboard-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.5rem;
+    font-family: system-ui, sans-serif;
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+    <div class="dashboard-loading">Loading your learning workspace...</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const response = await fetch('/api/student/dashboard.php');
+        const data = await response.json();
+
+        if (!data.success) {
+            // Not logged in or unauthorized
+            window.location.href = '/login.html';
+            return;
+        }
+
+        const app = document.getElementById('app');
+        
+        // Render basic UI just to prove the API works on Vercel domain
+        app.innerHTML = `
+            <header style="padding: 1rem 2rem; border-bottom: 1px solid #eaeaea; display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-weight: bold; font-size: 1.25rem;">IQORA</div>
+                <div>
+                    <button id="logout-btn" class="btn btn--ghost">Log out</button>
+                </div>
+            </header>
+            <main style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+                <section class="page-intro" style="margin-bottom: 2rem;">
+                    <div class="eyebrow">YOUR LEARNING, A LITTLE CLEARER</div>
+                    <h1>${data.user.greeting}, ${data.user.firstName}<span class="greeting-dot">.</span></h1>
+                    <p>Small steps today. Stronger understanding tomorrow.</p>
+                </section>
+                
+                <section class="metric-grid" style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <article class="metric-card" style="flex: 1; padding: 1.5rem; background: white; border: 1px solid #eaeaea; border-radius: 8px;">
+                        <span class="metric-label">Average mastery</span>
+                        <div class="metric-value" style="font-size: 2rem; font-weight: bold;">${data.summary.assessed ? Math.round(data.summary.avg_mastery) + '%' : '—'}</div>
+                    </article>
+                    <article class="metric-card" style="flex: 1; padding: 1.5rem; background: white; border: 1px solid #eaeaea; border-radius: 8px;">
+                        <span class="metric-label">Quizzes completed</span>
+                        <div class="metric-value" style="font-size: 2rem; font-weight: bold;">${data.summary.quizzes}</div>
+                    </article>
+                </section>
+                
+                <div style="background: #f9fafb; padding: 2rem; border-radius: 8px; text-align: center;">
+                    <p style="margin-bottom: 1rem;">This is the decoupled Vercel frontend loading data live from the Render API!</p>
+                    <p class="muted">We will rebuild the rest of the dashboard UI components in Stage 2.</p>
+                </div>
+            </main>
+        `;
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/auth/logout.php', { method: 'POST' });
+            window.location.href = '/login.html';
+        });
+
+    } catch (err) {
+        console.error(err);
+        document.getElementById('app').innerHTML = `
+            <div class="dashboard-loading" style="flex-direction: column;">
+                <div>Error loading dashboard. Please try again.</div>
+                <a href="/login.html" style="margin-top: 1rem; color: #2563eb;">Back to Login</a>
+            </div>
+        `;
+    }
+});
+</script>
+</body>
+</html>
