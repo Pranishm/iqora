@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "https://iqora.onrender.com/"
+      "source": "/api/:path*",
+      "destination": "https://iqora.onrender.com/api/:path*"
     }
   ]
 }
