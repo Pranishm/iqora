@@ -1,26 +1,20 @@
 <?php
 declare(strict_types=1);
+
 require_once __DIR__ . '/../../includes/auth.php';
 
-header('Access-Control-Allow-Origin: https://iqora-seven.vercel.app');
-header('Access-Control-Allow-Credentials: true');
-header('Content-Type: application/json');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, X-CSRF-TOKEN');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
     exit;
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Basic CSRF check
-    $input = json_decode(file_get_contents('php://input'), true) ?? [];
-    $sentCsrf = $input['csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-    if (!empty($_SESSION['csrf']) && is_string($sentCsrf) && hash_equals($_SESSION['csrf'], $sentCsrf)) {
-        logout();
-        echo json_encode(['success' => true, 'message' => 'Logged out successfully']);
-        exit;
-    }
-}
+header('Content-Type: application/json');
 
-echo json_encode(['success' => false, 'message' => 'Invalid request']);
+logout();
+
+echo json_encode([
+    'success' => true,
+    'message' => 'Logged out successfully',
+    'redirect' => 'login.html'
+]);
