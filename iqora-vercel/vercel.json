@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://iqora.onrender.com/$1"
+      "destination": "https://iqora.onrender.com/"
     }
   ]
 }
