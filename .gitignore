@@ -20,3 +20,4 @@ Thumbs.db
 # Scratch
 _preview_*.html
 *.log
+.vercel
