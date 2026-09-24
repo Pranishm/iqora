@@ -1,0 +1,12 @@
+*.php
+includes/
+admin/
+student/
+teacher/
+config/
+sql/
+lib/
+cron/
+tests/
+uploads/
+iqora-vercel/

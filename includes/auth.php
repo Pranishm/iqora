@@ -67,7 +67,11 @@ function logout(): void {
 /** Guard: require a logged-in user, optionally of specific roles. */
 function require_login(string ...$roles): array {
     $u = current_user();
-    if (!$u) { $_SESSION['intended'] = $_SERVER['REQUEST_URI'] ?? null; redirect('login.php'); }
+    if (!$u) { 
+        $_SESSION['intended'] = $_SERVER['REQUEST_URI'] ?? null; 
+        $frontend = getenv('FRONTEND_URL') ?: 'https://iqora-seven.vercel.app';
+        redirect(rtrim($frontend, '/') . '/login.html'); 
+    }
     if ($roles && !in_array($u['role'], $roles, true)) {
         http_response_code(403);
         die('<h2 style="font-family:system-ui;padding:2rem">403 - Not authorised for this area.</h2>');

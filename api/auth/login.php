@@ -38,6 +38,7 @@ if ($user) {
             'name' => $user['name'],
             'role' => $user['role']
         ],
+        'session_id' => session_id(),
         'redirect' => home_for($user['role'])
     ]);
 } else {

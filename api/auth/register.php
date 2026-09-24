@@ -40,6 +40,7 @@ try {
     echo json_encode([
         'success' => true,
         'message' => 'Registration successful',
+        'session_id' => session_id(),
         'redirect' => home_for('student')
     ]);
 } catch (Exception $e) {
