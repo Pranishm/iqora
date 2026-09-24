@@ -3,7 +3,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "https://iqora.liveblog365.com/"
+      "dest": "https://iqora.onrender.com/$1"
     }
   ]
 }

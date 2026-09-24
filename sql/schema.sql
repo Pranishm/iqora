@@ -5,9 +5,7 @@
 --  Users | Courses | Quizzes & Questions | Results & Progress | Resources | Logs
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS iqora CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE iqora;
-
+-- (Database creation is managed by the hosting provider. Using defaultdb.)
 -- ---------------------------------------------------------------- USERS ----
 CREATE TABLE users (
   id            INT AUTO_INCREMENT PRIMARY KEY,

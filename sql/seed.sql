@@ -4,8 +4,7 @@
 --                ravi@iqora.local  / teacher123
 --                any student below    / student123
 -- ============================================================================
-USE iqora;
-
+-- (Database selection is handled by the connection string / environment)
 -- ------------------------------------------------------------- USERS ------
 SET @pw := '$2y$10$qglipCaLOQj/deIpDDO6Uu5IaU7Xrz0GBdi9BBI4PFzh40eB.gt9.';  -- student123
 
