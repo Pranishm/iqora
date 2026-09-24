@@ -10,12 +10,24 @@ function db(): PDO {
     if ($pdo instanceof PDO) return $pdo;
 
     $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
+    
+    // Check if the guide's DB_PASSWORD is set, otherwise fallback to DB_PASS
+    $dbPass = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : DB_PASS;
+    $useSsl = filter_var(getenv('DB_SSL'), FILTER_VALIDATE_BOOLEAN);
+
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ];
+
+    if ($useSsl) {
+        $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    }
+
     try {
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]);
+        $pdo = new PDO($dsn, DB_USER, $dbPass, $options);
     } catch (PDOException $e) {
         error_log('IQORA database connection failed: ' . $e->getMessage());
         http_response_code(503);
