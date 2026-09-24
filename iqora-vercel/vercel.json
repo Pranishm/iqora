@@ -1,9 +1,8 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "routes": [
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "https://iqora.onrender.com/$1"
+      "source": "/(.*)",
+      "destination": "https://iqora.onrender.com/$1"
     }
   ]
 }
