@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - Gamification (points, levels, streaks, badges).
+ * IQORA - Gamification (points, levels, streaks, badges).
  */
 declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';

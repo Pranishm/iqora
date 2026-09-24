@@ -4,8 +4,8 @@ require_once __DIR__ . '/icons.php';
 
 /** Shared, self-contained authentication brand panel. */
 function auth_brand(bool $register = false): void { ?>
-<section class="auth__brand" aria-label="About HexMind">
-  <a class="auth__logo" href="<?= e(base_url('login.php')) ?>"><span class="brand-mark"><?= icon('layers', 24) ?></span><span>HexMind</span></a>
+<section class="auth__brand" aria-label="About IQORA">
+  <a class="auth__logo" href="<?= e(base_url('login.php')) ?>"><span class="brand-mark"><?= icon('layers', 24) ?></span><span>IQORA</span></a>
   <div class="auth__tagline">A BETTER WAY TO LEARN</div>
   <h1>Your next<br>breakthrough<br><em>starts here.</em></h1>
   <p>A learning space that understands where you are, finds the gaps, and helps you move forward. One topic at a time.</p>
@@ -18,5 +18,5 @@ function auth_brand(bool $register = false): void { ?>
 </section>
 <?php }
 function auth_mobile_brand(): void { ?>
-<a class="auth-mobile-logo" href="<?= e(base_url('login.php')) ?>"><span class="brand-mark"><?= icon('layers', 23) ?></span>HexMind</a>
+<a class="auth-mobile-logo" href="<?= e(base_url('login.php')) ?>"><span class="brand-mark"><?= icon('layers', 23) ?></span>IQORA</a>
 <?php }

@@ -43,7 +43,7 @@ function register_student(string $name, string $email, string $password, string 
         qx('INSERT INTO user_points (user_id) VALUES (?)', [$id]);
         qx('INSERT INTO enrollments (user_id, subject_id, role_in)
             SELECT ?, id, "student" FROM subjects WHERE year_level=?', [$id, $yearLevel]);
-        notify($id, 'Welcome to HexMind',
+        notify($id, 'Welcome to IQORA',
                'Take any topic quiz to get your first study plan.', 'success', 'student/quizzes.php');
         log_activity($id, 'register', 'user', $id);
         $pdo->commit();

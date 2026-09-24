@@ -23,7 +23,7 @@ try {
     flash($ex->getMessage(), 'error');
     redirect('student/quizzes.php');
 } catch (Throwable $ex) {
-    error_log('HexMind quiz submission failed: ' . $ex->getMessage());
+    error_log('IQORA quiz submission failed: ' . $ex->getMessage());
     flash('Your quiz could not be saved. Please try submitting again.', 'error');
     redirect('student/quizzes.php');
 }

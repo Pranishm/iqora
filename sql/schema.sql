@@ -1,12 +1,12 @@
 -- ============================================================================
---  HexMind - AI-based Smart Adaptive Learning Platform
+--  IQORA - AI-based Smart Adaptive Learning Platform
 --  Database schema (MySQL / MariaDB)
 --  Mirrors the DATABASE tier of the system architecture:
 --  Users | Courses | Quizzes & Questions | Results & Progress | Resources | Logs
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS hexmind CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE hexmind;
+CREATE DATABASE IF NOT EXISTS iqora CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE iqora;
 
 -- ---------------------------------------------------------------- USERS ----
 CREATE TABLE users (

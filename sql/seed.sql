@@ -1,38 +1,38 @@
 -- ============================================================================
---  HexMind - seed data
---  Demo logins:  admin@hexmind.local / admin123
---                ravi@hexmind.local  / teacher123
+--  IQORA - seed data
+--  Demo logins:  admin@iqora.local / admin123
+--                ravi@iqora.local  / teacher123
 --                any student below    / student123
 -- ============================================================================
-USE hexmind;
+USE iqora;
 
 -- ------------------------------------------------------------- USERS ------
 SET @pw := '$2y$10$qglipCaLOQj/deIpDDO6Uu5IaU7Xrz0GBdi9BBI4PFzh40eB.gt9.';  -- student123
 
 INSERT INTO users (id, name, email, password_hash, role, roll_no, year_level, department, avatar_seed) VALUES
-(1,'System Administrator','admin@hexmind.local','$2y$10$fiQ6AxU9r9EA.C0NjxTrTuYABR0eYVqr3VHGgobA1q85OyZ9lLJ2a','admin',NULL,NULL,'Information Technology','AD'),
-(2,'N. R. Ravi','ravi@hexmind.local','$2y$10$NrchE.Qx25/aXV0vmaJn5erWFw6yw6rjQ/4Ex/n1rQP426zgG/gEC','teacher',NULL,NULL,'Information Technology','RV'),
+(1,'System Administrator','admin@iqora.local','$2y$10$fiQ6AxU9r9EA.C0NjxTrTuYABR0eYVqr3VHGgobA1q85OyZ9lLJ2a','admin',NULL,NULL,'Information Technology','AD'),
+(2,'N. R. Ravi','ravi@iqora.local','$2y$10$NrchE.Qx25/aXV0vmaJn5erWFw6yw6rjQ/4Ex/n1rQP426zgG/gEC','teacher',NULL,NULL,'Information Technology','RV'),
 
 -- ---- Third year (DIT-III) ----
-(3,'Vashan Karthik','vashan@hexmind.local',@pw,'student','23IT01',3,'DIT-III','VK'),
-(4,'Rohinth','rohinth@hexmind.local',@pw,'student','23IT02',3,'DIT-III','RO'),
-(5,'Pranish','pranish@hexmind.local',@pw,'student','23IT03',3,'DIT-III','PR'),
-(6,'Mohammed Sarjun','sarjun@hexmind.local',@pw,'student','23IT04',3,'DIT-III','MS'),
-(7,'Mohammed Danish','danish@hexmind.local',@pw,'student','23IT05',3,'DIT-III','MD'),
+(3,'Vashan Karthik','vashan@iqora.local',@pw,'student','23IT01',3,'DIT-III','VK'),
+(4,'Rohinth','rohinth@iqora.local',@pw,'student','23IT02',3,'DIT-III','RO'),
+(5,'Pranish','pranish@iqora.local',@pw,'student','23IT03',3,'DIT-III','PR'),
+(6,'Mohammed Sarjun','sarjun@iqora.local',@pw,'student','23IT04',3,'DIT-III','MS'),
+(7,'Mohammed Danish','danish@iqora.local',@pw,'student','23IT05',3,'DIT-III','MD'),
 
 -- ---- Second year (DIT-II) ----
-(8,'Aravind Kumar','aravind@hexmind.local',@pw,'student','24IT01',2,'DIT-II','AK'),
-(9,'Divya Shree','divya@hexmind.local',@pw,'student','24IT02',2,'DIT-II','DS'),
-(10,'Karthikeyan M','karthikeyan@hexmind.local',@pw,'student','24IT03',2,'DIT-II','KM'),
-(11,'Nivetha R','nivetha@hexmind.local',@pw,'student','24IT04',2,'DIT-II','NR'),
-(12,'Suriya Prakash','suriya@hexmind.local',@pw,'student','24IT05',2,'DIT-II','SP'),
+(8,'Aravind Kumar','aravind@iqora.local',@pw,'student','24IT01',2,'DIT-II','AK'),
+(9,'Divya Shree','divya@iqora.local',@pw,'student','24IT02',2,'DIT-II','DS'),
+(10,'Karthikeyan M','karthikeyan@iqora.local',@pw,'student','24IT03',2,'DIT-II','KM'),
+(11,'Nivetha R','nivetha@iqora.local',@pw,'student','24IT04',2,'DIT-II','NR'),
+(12,'Suriya Prakash','suriya@iqora.local',@pw,'student','24IT05',2,'DIT-II','SP'),
 
 -- ---- First year (DIT-I) ----
-(13,'Abinaya S','abinaya@hexmind.local',@pw,'student','25IT01',1,'DIT-I','AS'),
-(14,'Hari Prasad','hari@hexmind.local',@pw,'student','25IT02',1,'DIT-I','HP'),
-(15,'Keerthana V','keerthana@hexmind.local',@pw,'student','25IT03',1,'DIT-I','KV'),
-(16,'Naveen Raj','naveen@hexmind.local',@pw,'student','25IT04',1,'DIT-I','NJ'),
-(17,'Sandhiya P','sandhiya@hexmind.local',@pw,'student','25IT05',1,'DIT-I','SD');
+(13,'Abinaya S','abinaya@iqora.local',@pw,'student','25IT01',1,'DIT-I','AS'),
+(14,'Hari Prasad','hari@iqora.local',@pw,'student','25IT02',1,'DIT-I','HP'),
+(15,'Keerthana V','keerthana@iqora.local',@pw,'student','25IT03',1,'DIT-I','KV'),
+(16,'Naveen Raj','naveen@iqora.local',@pw,'student','25IT04',1,'DIT-I','NJ'),
+(17,'Sandhiya P','sandhiya@iqora.local',@pw,'student','25IT05',1,'DIT-I','SD');
 
 INSERT INTO user_points (user_id, points, level, streak_days, last_activity)
 SELECT id, 0, 1, 0, NULL FROM users WHERE role='student';
@@ -191,7 +191,7 @@ INSERT INTO questions (quiz_id, topic_id, question_text, option_a, option_b, opt
 -- Topic 9: Arrays & Strings
 (9,9,'The index of the first element of a C array is:','1','0','-1','Depends on the compiler','B','C arrays are zero-indexed.','easy',30),
 (9,9,'Every C string is terminated by:','A newline','A null character \\0','A space','The EOF marker','B','The null terminator marks the end of the character sequence.','easy',35),
-(9,9,'For char s[] = "HEXMIND", what does strlen(s) return?','6','7','8','9','B','strlen counts characters up to but not including the null terminator.','medium',45),
+(9,9,'For char s[] = "IQORA", what does strlen(s) return?','6','7','8','9','B','strlen counts characters up to but not including the null terminator.','medium',45),
 (9,9,'Which function copies one string into another?','strcat','strcpy','strcmp','strchr','B','strcpy copies the source string including its terminator.','easy',35),
 (9,9,'How much memory does int a[3][4] occupy with a 4-byte int?','12 bytes','16 bytes','48 bytes','24 bytes','C','3 x 4 x 4 bytes equals 48 bytes.','medium',50),
 -- Topic 10: Pointers

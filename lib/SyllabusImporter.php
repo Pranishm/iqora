@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - syllabus importer.
+ * IQORA - syllabus importer.
  *
  * A faculty member pastes or uploads a subject syllabus once. This splits it
  * into units and topics, creates them, and hands each new topic to the question

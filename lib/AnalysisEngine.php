@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - AI Analysis Engine.
+ * IQORA - AI Analysis Engine.
  *
  * Consumes the raw signals captured by the Performance Checker
  * (marks, accuracy, time taken) and derives, per student per topic:
@@ -17,9 +17,6 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/AI/AIService.php';
-require_once __DIR__ . '/AI/AISettings.php';
-require_once __DIR__ . '/AI/AIJobs.php';
 
 final class AnalysisEngine
 {
@@ -134,11 +131,8 @@ final class AnalysisEngine
         $mastery = $accuracy * (W_ACCURACY + (1.0 - W_ACCURACY) * ($aux / 100.0));
         $mastery = round(max(0.0, min(100.0, $mastery)), 2);
 
-        // Thresholds are tuned from cohort data rather than fixed in code; the
-        // shipped constants are only the value used before any tuning has run.
-        $weakAt   = AISettings::get('weak_threshold', WEAK_THRESHOLD);
-        $strongAt = AISettings::get('strong_threshold', STRONG_THRESHOLD);
-        $status = $mastery < $weakAt ? 'weak' : ($mastery < $strongAt ? 'moderate' : 'strong');
+        $status = $mastery < WEAK_THRESHOLD ? 'weak'
+                : ($mastery < STRONG_THRESHOLD ? 'moderate' : 'strong');
 
         $result = [
             'attempts'        => count($perAttempt),
@@ -154,87 +148,7 @@ final class AnalysisEngine
             'last_attempt_at' => $lastAt,
         ];
         self::persist($userId, $topicId, $result);
-
-        // The measured signals are ready now; the model's score, justification
-        // and next step follow from the queue. Doing it inline would hold the
-        // submit transaction open for the length of an HTTP call to the provider.
-        AIJobs::push('score_mastery', ['user_id' => $userId, 'topic_id' => $topicId],
-                     ['dedupe' => "score_mastery:$userId:$topicId", 'priority' => 2]);
-
         return $result;
-    }
-
-    /**
-     * The model's own mastery judgement for one (student, topic).
-     *
-     * Stored beside the measured signals, never over them: ai_* keeps what the
-     * model said, while mastery_score and status - what every dashboard, path
-     * and heatmap reads - adopt the model's number once it exists.
-     *
-     * The verdict and the status are allowed to disagree in wording but not in
-     * meaning: the stored status is always derived from the score against the
-     * thresholds in force, so "weak" on a heatmap means the same thing
-     * everywhere, whatever adjective the model reached for.
-     */
-    public static function aiScore(int $userId, int $topicId): array
-    {
-        $perf = q1('SELECT tp.*, t.name AS topic_name, s.name AS subject_name
-                      FROM topic_performance tp
-                      JOIN topics t   ON t.id = tp.topic_id
-                      JOIN subjects s ON s.id = t.subject_id
-                     WHERE tp.user_id=? AND tp.topic_id=?', [$userId, $topicId]);
-        if (!$perf || (int)$perf['questions_seen'] === 0) return ['scored' => false];
-
-        $recent = q('SELECT aa.is_correct, aa.ai_misconception
-                       FROM attempt_answers aa JOIN quiz_attempts qa ON qa.id=aa.attempt_id
-                      WHERE qa.user_id=? AND aa.topic_id=? AND qa.status="submitted"
-                      ORDER BY qa.submitted_at DESC, aa.id DESC LIMIT 8', [$userId, $topicId]);
-        $recentText = implode(', ', array_map(
-            static fn($r) => (int)$r['is_correct'] ? 'correct' : 'wrong', $recent)) ?: 'none';
-
-        $misc = q('SELECT label, times_seen FROM misconceptions
-                    WHERE user_id=? AND topic_id=? AND status="open" ORDER BY times_seen DESC LIMIT 4',
-                  [$userId, $topicId]);
-        $miscText = implode('; ', array_map(
-            static fn($m) => $m['label'] . ' (seen ' . (int)$m['times_seen'] . 'x)', $misc));
-
-        $expected = (float)qv('SELECT AVG(qn.expected_sec) FROM questions qn WHERE qn.topic_id=?',
-                              [$topicId], 45);
-        $weakAt   = AISettings::get('weak_threshold', WEAK_THRESHOLD);
-        $strongAt = AISettings::get('strong_threshold', STRONG_THRESHOLD);
-
-        $r = AIService::run('mastery.score', [
-            'topic'            => (string)$perf['topic_name'],
-            'subject'          => (string)$perf['subject_name'],
-            'seen'             => (int)$perf['questions_seen'],
-            'correct'          => (int)$perf['correct_count'],
-            'accuracy'         => (float)$perf['accuracy'],
-            'avg_time'         => (float)$perf['avg_time_sec'],
-            'expected_time'    => round($expected),
-            'attempts'         => (int)$perf['attempts'],
-            'trend'            => (string)$perf['trend'],
-            'recent'           => $recentText,
-            'misconceptions'   => $miscText,
-            'weak_threshold'   => $weakAt,
-            'strong_threshold' => $strongAt,
-        ], ['user_id' => $userId, 'context' => 'topic:' . $topicId]);
-
-        if (!$r['ok']) return ['scored' => false, 'reason' => 'model unavailable'];
-
-        $d       = $r['data'];
-        $mastery = (float)$d['mastery'];
-        $status  = $mastery < $weakAt ? 'weak' : ($mastery < $strongAt ? 'moderate' : 'strong');
-
-        qx('UPDATE topic_performance
-               SET ai_mastery=?, ai_verdict=?, ai_confidence=?, ai_justification=?, ai_next_step=?,
-                   ai_scored_at=NOW(), mastery_score=?, status=?
-             WHERE user_id=? AND topic_id=?',
-           [$mastery, $d['verdict'], $d['confidence'], mb_substr((string)$d['justification'], 0, 400),
-            mb_substr((string)$d['next_step'], 0, 300), $mastery, $status, $userId, $topicId]);
-
-        return ['scored' => true, 'mastery' => $mastery, 'verdict' => $d['verdict'],
-                'status' => $status, 'justification' => $d['justification'],
-                'next_step' => $d['next_step'], 'model' => $r['meta']['model']];
     }
 
     /** 100 = identical across attempts, falling off with standard deviation. */

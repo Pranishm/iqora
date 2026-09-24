@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?><!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="description" content="Your personal learning workspace. Discover topic gaps, follow a tailored study plan, and make progress with HexMind.">
+<meta name="color-scheme" content="light"><meta name="description" content="Your personal learning workspace. Discover topic gaps, follow a tailored study plan, and make progress with IQORA.">
 <title>Welcome back · <?= e(APP_NAME) ?></title>
 <link rel="stylesheet" href="<?= e(base_url('assets/css/style.css')) ?>">
 <link rel="stylesheet" href="<?= e(base_url('assets/css/workspace.css')) ?>">
@@ -57,12 +57,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div id="account-help" class="account-help" hidden>Students can create an account below. For an existing account or staff access, contact your college administrator to check your email and account status.</div>
         <button class="btn btn--block auth-submit" type="submit">Sign in to your workspace <?= icon('arrow',17) ?></button>
       </form>
-      <p class="auth-register">New to HexMind? <a href="<?= e(base_url('register.php')) ?>">Create your account <?= icon('arrow',13) ?></a></p>
+      <p class="auth-register">New to IQORA? <a href="<?= e(base_url('register.php')) ?>">Create your account <?= icon('arrow',13) ?></a></p>
       <div class="auth-divider"><span>EXPLORE BEFORE YOU SIGN UP</span></div>
       <div class="demo-box"><b>Take a look around</b><p class="small">Try a sample account to explore your workspace.</p><div class="demo-actions">
-        <button type="button" data-demo-email="pranish@hexmind.local" data-demo-password="student123"><?= icon('book',15) ?>Student</button>
-        <button type="button" data-demo-email="ravi@hexmind.local" data-demo-password="teacher123"><?= icon('users',15) ?>Teacher</button>
-        <button type="button" data-demo-email="admin@hexmind.local" data-demo-password="admin123"><?= icon('grid',15) ?>Admin</button>
+        <button type="button" data-demo-email="pranish@iqora.local" data-demo-password="student123"><?= icon('book',15) ?>Student</button>
+        <button type="button" data-demo-email="ravi@iqora.local" data-demo-password="teacher123"><?= icon('users',15) ?>Teacher</button>
+        <button type="button" data-demo-email="admin@iqora.local" data-demo-password="admin123"><?= icon('grid',15) ?>Admin</button>
       </div><p class="demo-help">Choose a role to fill the form, then select Sign in.</p></div>
       <p class="auth-privacy"><?= icon('layers',12) ?>Learn at your pace. Grow in your own way.</p>
     </div>

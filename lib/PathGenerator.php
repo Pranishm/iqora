@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - Personalized Learning Path generator.
+ * IQORA - Personalized Learning Path generator.
  *
  * Takes the skill-gap report produced by the AI Analysis Engine and builds an
  * ordered, actionable plan: for each weak topic, the easiest resources first,
@@ -12,8 +12,6 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/AnalysisEngine.php';
-require_once __DIR__ . '/AI/AIService.php';
-require_once __DIR__ . '/AI/AISettings.php';
 require_once __DIR__ . '/../includes/functions.php';  // log_activity, notify, phrasing helpers
 
 final class PathGenerator
@@ -112,160 +110,6 @@ final class PathGenerator
             if ($ownsTransaction && $pdo->inTransaction()) $pdo->rollBack();
             throw $ex;
         }
-    }
-
-
-    /**
-     * The model's version of the plan: what to study, in what order, why, and
-     * for how long.
-     *
-     * generate() above still runs the moment a quiz is submitted, so a student
-     * never waits on a model to see a plan. This rewrites that plan properly
-     * from the queue - ordering by prerequisite and by the misconceptions the
-     * evaluator actually found, with a reason per step written to the student.
-     *
-     * The model proposes topic ids; this method only accepts ones the student
-     * is genuinely enrolled in and weak at. A proposal for anything else is
-     * dropped rather than trusted.
-     */
-    public static function generateWithAI(int $userId): ?int
-    {
-        $user = q1('SELECT id, name, year_level FROM users WHERE id=? AND role="student"', [$userId]);
-        if (!$user) return null;
-
-        $report = AnalysisEngine::skillGapReport($userId);
-        $enrolled = array_map('intval', array_column(q(
-            'SELECT subject_id FROM enrollments WHERE user_id=? AND role_in="student"', [$userId]), 'subject_id'));
-        $report = array_values(array_filter($report,
-            static fn($r) => in_array((int)$r['subject_id'], $enrolled, true)));
-        if (!$report) return null;
-
-        $byStatus = ['weak' => [], 'moderate' => [], 'strong' => []];
-        foreach ($report as $r) {
-            if (isset($byStatus[$r['status']])) $byStatus[$r['status']][] = $r;
-        }
-        $candidates = $byStatus['weak'] ?: $byStatus['moderate'];
-        if (!$candidates) return null;
-
-        // Only these topics may appear in the finished plan.
-        $allowed = [];
-        foreach ($candidates as $r) $allowed[(int)$r['topic_id']] = $r;
-
-        $misc = q('SELECT m.label, m.times_seen, t.name AS topic
-                     FROM misconceptions m JOIN topics t ON t.id=m.topic_id
-                    WHERE m.user_id=? AND m.status="open"
-                    ORDER BY m.times_seen DESC LIMIT 8', [$userId]);
-
-        $previous = q1('SELECT id FROM learning_paths WHERE user_id=?
-                         AND status IN ("active","superseded","completed") ORDER BY id DESC LIMIT 1', [$userId]);
-        $prevText = '';
-        if ($previous) {
-            foreach (q('SELECT li.status, li.title, t.name AS topic FROM learning_path_items li
-                         JOIN topics t ON t.id=li.topic_id WHERE li.path_id=? ORDER BY li.sequence LIMIT 12',
-                       [(int)$previous['id']]) as $i) {
-                $prevText .= sprintf("- %s (%s): %s\n", $i['topic'], $i['status'], $i['title'] ?: '');
-            }
-        }
-
-        $r = AIService::run('path.generate', [
-            'name'           => (string)$user['name'],
-            'year'           => (int)$user['year_level'],
-            'weak'           => self::describeTopics($byStatus['weak']),
-            'moderate'       => self::describeTopics($byStatus['moderate']),
-            'strong'         => implode(', ', array_map(
-                                  static fn($t) => (string)$t['topic_name'], array_slice($byStatus['strong'], 0, 10))),
-            'misconceptions' => implode('; ', array_map(
-                                  static fn($m) => $m['topic'] . ': ' . $m['label'], $misc)),
-            'previous'       => $prevText,
-            'weekly_minutes' => 180,
-        ], ['user_id' => $userId, 'context' => 'path']);
-
-        $items = array_values(array_filter($r['data']['items'] ?? [],
-            static fn($i) => isset($allowed[(int)$i['topic_id']])));
-        if (!$r['ok'] || !$items) return null;   // the deterministic plan stands
-
-        $pdo = db();
-        $ownsTransaction = !$pdo->inTransaction();
-        if ($ownsTransaction) $pdo->beginTransaction();
-        try {
-            q1('SELECT id FROM users WHERE id=? FOR UPDATE', [$userId]);
-
-            // Carry over finished study steps so a rewrite never asks a student
-            // to redo reading they have already done this week.
-            $completed = [];
-            if ($previous) {
-                foreach (q('SELECT resource_id, completed_at FROM learning_path_items
-                             WHERE path_id=? AND resource_id IS NOT NULL AND status="done"',
-                           [(int)$previous['id']]) as $i) {
-                    $completed[(int)$i['resource_id']] = $i['completed_at'];
-                }
-            }
-
-            qx('UPDATE learning_paths SET status="superseded" WHERE user_id=? AND status="active"', [$userId]);
-            qx('INSERT INTO learning_paths (user_id, summary, generated_by, model, prompt_version, weak_count)
-                VALUES (?,?,"ai",?,?,?)',
-               [$userId, mb_substr((string)$r['data']['summary'], 0, 1000), $r['meta']['model'],
-                $r['meta']['prompt_version'], count($byStatus['weak'])]);
-            $pathId = (int)$pdo->lastInsertId();
-
-            $seq = 1;
-            foreach ($items as $i) {
-                $topicId = (int)$i['topic_id'];
-                $action  = (string)$i['action'];
-
-                // A practice step points at a real quiz; a study step at the
-                // best-matched resource. Neither is invented by the model.
-                $resourceId = $quizId = null;
-                if ($action === 'practice') {
-                    $quizId = qv('SELECT qz.id FROM quizzes qz WHERE qz.topic_id=? AND qz.is_active=1
-                                   AND (qz.opens_on IS NULL OR qz.opens_on<=CURDATE())
-                                   AND (qz.closes_on IS NULL OR qz.closes_on>=CURDATE())
-                                   AND EXISTS(SELECT 1 FROM questions qn
-                                               WHERE qn.quiz_id=qz.id AND qn.is_approved=1)
-                                   ORDER BY qz.is_diagnostic DESC, qz.id LIMIT 1', [$topicId]);
-                    $quizId = $quizId ? (int)$quizId : null;
-                } else {
-                    $resourceId = qv('SELECT r.id FROM resources r
-                                       LEFT JOIN resource_matches m ON m.resource_id=r.id AND m.topic_id=r.topic_id
-                                      WHERE r.topic_id=?
-                                        AND (NULLIF(TRIM(r.body),"") IS NOT NULL OR NULLIF(TRIM(r.url),"") IS NOT NULL)
-                                      ORDER BY COALESCE(m.score,0) DESC,
-                                               FIELD(r.difficulty,"easy","medium","hard"), r.id LIMIT 1',
-                                     [$topicId]);
-                    $resourceId = $resourceId ? (int)$resourceId : null;
-                }
-
-                $done = $resourceId !== null && array_key_exists($resourceId, $completed);
-                qx('INSERT INTO learning_path_items
-                      (path_id, topic_id, resource_id, quiz_id, action_type, title, reason, minutes,
-                       priority, sequence, status, completed_at)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                   [$pathId, $topicId, $resourceId, $quizId, $action,
-                    mb_substr((string)$i['title'], 0, 200), mb_substr((string)$i['reason'], 0, 300),
-                    (int)$i['minutes'], (int)$i['priority'], $seq++,
-                    $done ? 'done' : 'pending', $done ? $completed[$resourceId] : null]);
-            }
-
-            log_activity($userId, 'path_generated_ai', 'learning_path', $pathId,
-                         count($items) . ' steps by ' . $r['meta']['model']);
-            if ($ownsTransaction) $pdo->commit();
-            return $pathId;
-        } catch (Throwable $ex) {
-            if ($ownsTransaction && $pdo->inTransaction()) $pdo->rollBack();
-            throw $ex;
-        }
-    }
-
-    /** Topic lines for the path prompt: id, name, subject, mastery and why. */
-    private static function describeTopics(array $rows): string
-    {
-        $out = [];
-        foreach (array_slice($rows, 0, 12) as $r) {
-            $out[] = sprintf('%d | %s | %s | %s%% | %s', (int)$r['topic_id'], $r['topic_name'],
-                             $r['subject_name'], round((float)$r['mastery_score']),
-                             $r['ai_justification'] ?: 'no written judgement yet');
-        }
-        return implode("\n", $out);
     }
 
     /** Only a saved, successful retest can complete a quiz step. */

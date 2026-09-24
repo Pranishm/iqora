@@ -5,7 +5,6 @@ require_once __DIR__ . '/../lib/AnalysisEngine.php';
 require_once __DIR__ . '/../lib/PathGenerator.php';
 require_once __DIR__ . '/../lib/LearnerProfile.php';
 require_once __DIR__ . '/../lib/Gamification.php';
-require_once __DIR__ . '/../lib/AI/Narrator.php';
 $user = require_login('student');
 $uid = (int)$user['id'];
 $sum = AnalysisEngine::summary($uid);
@@ -31,7 +30,6 @@ layout_head('Dashboard', '', $user);
   <div><div class="eyebrow">YOUR LEARNING, A LITTLE CLEARER</div><h1><?= e($hello) ?>, <?= e($firstName) ?><span class="greeting-dot">.</span></h1><p>Small steps today. Stronger understanding tomorrow.</p></div>
   <a class="btn btn--ghost" href="<?= e(base_url('student/progress.php')) ?>"><?= icon('progress',16) ?>My progress<?= icon('chevron',13) ?></a>
 </section>
-<p class="ai-note" data-ai-narrate="<?= e(base_url('api/narrate.php')) ?>" hidden></p>
 <div class="dashboard-top">
   <section class="focus-card">
     <div class="focus-copy"><div class="focus-kicker"><span class="live-dot"></span><?= $next ? 'YOUR PERSONALIZED NEXT STEP' : 'A LEARNING PATH THAT STARTS WITH YOU' ?></div>
@@ -73,18 +71,6 @@ layout_head('Dashboard', '', $user);
 </section>
 <section class="panel insight-panel"><div class="section-heading"><h2>A little learning insight</h2><?= icon('zap',20) ?></div><span class="insight-pill"><?= $sum['assessed'] ? 'BASED ON YOUR RESULTS' : 'GETTING TO KNOW YOU' ?></span>
 <h3><?= $sum['assessed'] ? e($profile['label']) : 'Your potential starts here.' ?></h3><p><?= $sum['assessed'] ? e($profile['summary']) : 'There’s no one-size-fits-all way to learn. Your first quiz helps us shape a plan around you.' ?></p>
-<?php $judged = null; foreach ($report as $rw) { if (!empty($rw['ai_justification'])) { $judged = $rw; break; } } ?>
-<?php if ($judged): ?>
-  <div class="ai-note" style="margin:var(--s3) 0">
-    <span class="verdict is-<?= e(strtolower((string)$judged['ai_verdict'])) ?>"><?= e($judged['ai_verdict']) ?></span>
-    <b style="margin-left:6px"><?= e($judged['topic_name']) ?></b>
-    <p style="margin:6px 0 0"><?= e($judged['ai_justification']) ?></p>
-    <?php if (!empty($judged['ai_next_step'])): ?>
-      <p style="margin:6px 0 0" class="small"><b>Next:</b> <?= e($judged['ai_next_step']) ?></p>
-    <?php endif; ?>
-    <span class="ai-meta"><span class="dot"></span>judged <?= e(ago($judged['ai_scored_at'])) ?></span>
-  </div>
-<?php endif; ?>
 <?php if ($sum['assessed']): ?><div class="insight-evidence"><span>Accuracy<strong><?= number_format($profile['signals']['accuracy'],0) ?>%</strong></span><span>Pace index<strong><?= number_format($profile['signals']['pace'],0) ?>%</strong></span></div><p class="tiny muted">A pattern in your current results, not a fixed label. It changes as you learn.</p><?php endif; ?>
 <a class="text-link" href="<?= e(base_url('student/analysis.php')) ?>">Understand your learning <?= icon('arrow',15) ?></a>
 </section>
@@ -96,5 +82,5 @@ layout_head('Dashboard', '', $user);
 </section>
 <a class="reminder-card" href="<?= e(base_url('student/reminders.php')) ?>"><span class="metric-icon butter"><?= icon('clock',21) ?></span><h3>Make it a habit.</h3><p><?= $due ? $due.' revision '.($due===1?'reminder is':'reminders are').' ready. A quick revisit helps your learning stick.' : 'A little revision goes a long way. We’ll schedule reminders around the topics you practise.' ?></p><strong><?= $due ? 'View revision reminders' : 'Your study reminders' ?> <?= icon('arrow',16) ?></strong></a>
 </div>
-<footer class="dashboard-footer"><span><?= icon('layers',15) ?> Made for curious minds.</span><span>PSG Polytechnic College · HexMind</span></footer>
+<footer class="dashboard-footer"><span><?= icon('layers',15) ?> Made for curious minds.</span><span>PSG Polytechnic College · IQORA</span></footer>
 <?php layout_foot(); ?>

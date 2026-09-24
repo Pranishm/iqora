@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - Learner Profile.
+ * IQORA - Learner Profile.
  *
  * Turns the four measured signals (accuracy, pace, consistency, trend) into
  * two things a teacher can act on:

@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - demo activity generator.
+ * IQORA - demo activity generator.
  *
  * Simulates realistic quiz attempts for the seeded students so the analysis
  * engine, learning paths, dashboards and the teacher heatmap all have data.
@@ -82,7 +82,7 @@ foreach (array_keys($profiles) as $uid) {
     $plan[$uid] = $rounds;
 }
 
-echo "HexMind demo activity generator\n";
+echo "IQORA demo activity generator\n";
 echo str_repeat('=', 62), "\n";
 
 // Clear any previous simulated history so the script is repeatable.

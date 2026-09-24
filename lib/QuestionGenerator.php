@@ -1,21 +1,12 @@
 <?php
 /**
- * The question bank.
- *
- * Questions are written by the reasoning model and then re-solved from scratch
- * by a judge model from a different family. Only questions both agree on are
- * approved; the rest stay quarantined (is_approved = 0) where no student can be
- * served them, until a third pass or a teacher settles it.
- *
- * Writing and verifying happen outside any database transaction: a model call
- * takes seconds, and holding row locks for that long blocks every other student
- * submitting a quiz.
+ * Subject questions are generated only by a configured external model.
+ * Without a model, or if its response fails validation, create empty drafts
+ * for faculty to author. All generated questions require faculty review.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/AI/AIService.php';
-require_once __DIR__ . '/AI/AISettings.php';
 
 final class QuestionGenerator
 {
@@ -33,183 +24,125 @@ final class QuestionGenerator
         return self::createDraft($topicId, $userId, $count, $cadence);
     }
 
-    /**
-     * Write questions for a topic, verify them, and store them.
-     *
-     * @return array{quiz_id:int|null,questions:int,approved:int,quarantined:int,generator:string}
-     */
-    private static function createDraft(int $topicId, ?int $userId, int $count, string $cadence): array
+    private static function createDraft(int $topicId, int $userId, int $count, string $cadence): array
     {
-        $topic = self::topic($topicId);
-        if (!$topic) return ['quiz_id' => null, 'questions' => 0, 'approved' => 0,
-                             'quarantined' => 0, 'generator' => 'none'];
+        $topic = q1('SELECT t.*, s.name AS subject_name, u.title AS unit_title
+                       FROM topics t JOIN subjects s ON s.id=t.subject_id
+                       LEFT JOIN units u ON u.id=t.unit_id WHERE t.id=?', [$topicId]);
+        if (!$topic) return ['quiz_id' => null, 'questions' => 0, 'generator' => 'template'];
 
+        // Complete the external request before acquiring database locks.
         $made = self::generate($topic, $count);
-        if (!$made['questions']) {
-            return ['quiz_id' => null, 'questions' => 0, 'approved' => 0,
-                    'quarantined' => 0, 'generator' => $made['generator']];
-        }
-
         $suffix = match ($cadence) {
-            'weekly'  => 'Weekly Quiz',
-            'monthly' => 'Monthly Quiz',
-            default   => 'Practice Quiz',
+            'weekly' => 'Weekly Quiz', 'monthly' => 'Monthly Quiz', default => 'Diagnostic',
         };
-        $approved = $quarantined = 0;
-
+        $description = $made['generator'] === 'ai'
+            ? 'AI-generated draft. Faculty must verify every answer before publishing.'
+            : 'Manual draft. Add subject questions and correct answers before publishing.';
         $pdo = db();
         $pdo->beginTransaction();
         try {
             qx('INSERT INTO quizzes (subject_id, topic_id, title, description, difficulty,
                                      time_limit_sec, is_diagnostic, is_active, cadence, created_by)
-                VALUES (?,?,?,?,?,?,?,1,?,?)',
+                VALUES (?,?,?,?,?,?,?,0,?,?)',
                [(int)$topic['subject_id'], $topicId, $topic['name'] . ' - ' . $suffix,
-                'Written and independently verified by HexMind.', (string)$topic['difficulty'],
-                max(120, count($made['questions']) * 60), $cadence === 'practice' ? 1 : 0,
-                $cadence, $userId]);
+                $description, (string)$topic['difficulty'], max(120, count($made['questions']) * 60),
+                $cadence === 'practice' ? 1 : 0, $cadence, $userId]);
             $quizId = (int)$pdo->lastInsertId();
-
-            foreach ($made['questions'] as $qn) {
-                $ok = self::store($quizId, $topicId, $qn, $made['model']);
-                if ($ok === null) continue;
-                $ok ? $approved++ : $quarantined++;
+            foreach ($made['questions'] as $question) {
+                qx('INSERT INTO questions (quiz_id, topic_id, question_text, option_a, option_b, option_c, option_d,
+                                           correct_option, explanation, difficulty, marks, expected_sec, source)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,1,?,"ai")',
+                   [$quizId, $topicId, $question['question'], $question['a'], $question['b'], $question['c'], $question['d'],
+                    $question['correct'], $question['explanation'], $question['difficulty'], $question['expected_sec']]);
             }
             $pdo->commit();
         } catch (Throwable $ex) {
             if ($pdo->inTransaction()) $pdo->rollBack();
             throw $ex;
         }
-
-        log_activity($userId, 'bank_generated', 'topic', $topicId,
-                     sprintf('%d written, %d approved, %d quarantined', count($made['questions']),
-                             $approved, $quarantined));
-
-        return ['quiz_id' => $quizId, 'questions' => $approved + $quarantined, 'approved' => $approved,
-                'quarantined' => $quarantined, 'generator' => $made['generator']];
+        return ['quiz_id' => $quizId, 'questions' => count($made['questions']), 'generator' => $made['generator']];
     }
 
     /**
-     * Write and verify questions for a topic without storing them.
-     *
-     * @return array{questions:array,generator:string,model:string}
+     * Empty fallback is intentional: syllabus headings cannot assess mastery.
+     * "template" is the database's legacy name for a manual draft.
+     * @return array{questions:array,generator:string}
      */
     public static function generate(array $topic, int $count): array
     {
-        $count = max(1, min(15, $count));
-
-        $r = AIService::run('questions.generate', [
-            'subject'     => (string)($topic['subject_name'] ?? ''),
-            'topic'       => (string)$topic['name'],
-            'description' => (string)($topic['description'] ?? ''),
-            'difficulty'  => (string)($topic['difficulty'] ?? 'medium'),
-            'count'       => $count,
-            'avoid'       => self::existingStems((int)($topic['id'] ?? 0)),
-        ], ['context' => 'topic:' . ($topic['id'] ?? '?')]);
-
-        $written = $r['data']['questions'] ?? [];
-        if (!$written) return ['questions' => [], 'generator' => 'none', 'model' => $r['meta']['model']];
-
-        // Independent verification, one call per question.
-        foreach ($written as $i => $qn) {
-            $written[$i]['verification'] = self::verify($qn);
+        if (AI_API_ENABLED) {
+            $questions = self::askModel($topic, max(1, min(10, $count)));
+            if ($questions) return ['questions' => $questions, 'generator' => 'ai'];
         }
-
-        return ['questions' => $written, 'generator' => 'ai', 'model' => $r['meta']['model']];
+        return ['questions' => [], 'generator' => 'template'];
     }
 
-    /**
-     * Re-solve one question with the judge model.
-     *
-     * @return array{approved:bool,issue:string,confidence:float,judge:string}
-     */
-    public static function verify(array $qn): array
+    // ---------------------------------------------------------- model path --
+
+    /** Ask the configured model for real questions. Null on any failure. */
+    private static function askModel(array $topic, int $count): ?array
     {
-        $v = AIService::run('questions.verify', [
-            'question' => (string)$qn['question'],
-            'option_a' => (string)$qn['option_a'],
-            'option_b' => (string)$qn['option_b'],
-            'option_c' => (string)$qn['option_c'],
-            'option_d' => (string)$qn['option_d'],
-            'claimed'  => (string)$qn['correct_option'],
-        ], ['context' => 'verify']);
+        if (!function_exists('curl_init')) return null;
 
-        $d = $v['data'];
-        // Both signals must line up: the judge's own answer matches the claim
-        // AND it is willing to approve. Either alone is too easy to satisfy.
-        $agrees   = ($d['my_answer'] ?? '') === ($qn['correct_option'] ?? '');
-        $approved = $v['ok'] && $agrees && ($d['verdict'] ?? '') === 'approve';
+        $prompt = sprintf(
+            "Write %d multiple-choice questions for a polytechnic diploma class.\n\n"
+          . "Subject: %s\nUnit: %s\nTopic: %s\nSyllabus note: %s\n\n"
+          . "Rules: exactly four options each; exactly one correct; plausible distractors; "
+          . "a one-sentence explanation of why the answer is right; no trick questions.\n"
+          . "Reply with ONLY a JSON array, each item: "
+          . '{"question":"","a":"","b":"","c":"","d":"","correct":"A","explanation":"","difficulty":"easy|medium|hard","expected_sec":45}',
+            $count, $topic['subject_name'], $topic['unit_title'] ?? 'n/a',
+            $topic['name'], $topic['description'] ?? 'n/a'
+        );
 
-        return [
-            'approved'   => $approved,
-            'issue'      => $approved ? '' : (string)($d['issue'] ?: 'The verifying model answered '
-                            . ($d['my_answer'] ?: '?') . ', not ' . $qn['correct_option'] . '.'),
-            'confidence' => (float)($d['confidence'] ?? 0),
-            'judge'      => $v['meta']['model'],
-        ];
-    }
+        $ch = curl_init(AI_API_URL);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 45,
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => json_encode([
+                'model' => AI_API_MODEL, 'max_tokens' => 2000,
+                'messages' => [['role' => 'user', 'content' => $prompt]],
+            ]),
+            CURLOPT_HTTPHEADER => [
+                'content-type: application/json',
+                'x-api-key: ' . AI_API_KEY,
+                'anthropic-version: 2023-06-01',
+            ],
+        ]);
+        $raw  = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($raw === false || $code !== 200) return null;
 
-    /**
-     * Insert one question. Returns true when approved, false when quarantined,
-     * null when it duplicated something already in the bank.
-     */
-    private static function store(int $quizId, int $topicId, array $qn, string $model): ?bool
-    {
-        $hash = sha1(mb_strtolower(preg_replace('/\s+/', ' ', trim((string)$qn['question'])) ?? ''));
-        if (qv('SELECT 1 FROM questions WHERE bank_hash=?', [$hash])) return null;
+        $text = json_decode((string)$raw, true)['content'][0]['text'] ?? '';
+        if (!preg_match('/\[.*\]/s', (string)$text, $m)) return null;
 
-        $v = $qn['verification'] ?? ['approved' => false, 'issue' => 'Not verified', 'confidence' => 0.0];
+        $items = json_decode($m[0], true);
+        if (!is_array($items)) return null;
 
-        qx('INSERT INTO questions (quiz_id, topic_id, question_text, option_a, option_b, option_c, option_d,
-                                   correct_option, explanation, misconception, difficulty, marks,
-                                   expected_sec, source, bank_hash, is_approved, model)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,1,?,"ai",?,?,?)',
-           [$quizId, $topicId, $qn['question'], $qn['option_a'], $qn['option_b'], $qn['option_c'],
-            $qn['option_d'], $qn['correct_option'],
-            // A quarantined question keeps the objection in view for whoever reviews it.
-            $v['approved'] ? $qn['explanation'] : trim($qn['explanation'] . "\n\nHeld for review: " . $v['issue']),
-            $qn['misconception'], $qn['difficulty'], $qn['expected_sec'], $hash,
-            $v['approved'] ? 1 : 0, $model]);
-
-        return (bool)$v['approved'];
-    }
-
-    /**
-     * Top up a topic that is running low on unseen approved questions.
-     * Called by the background worker, never by a page request.
-     */
-    public static function topUp(int $topicId, int $want = 6): array
-    {
-        $topic = self::topic($topicId);
-        if (!$topic) return ['added' => 0, 'reason' => 'Topic no longer exists'];
-
-        $have = (int)qv('SELECT COUNT(*) FROM questions WHERE topic_id=? AND is_approved=1', [$topicId], 0);
-        $min  = (int)AISettings::get('bank_min_unused', 6);
-        if ($have >= $min) return ['added' => 0, 'reason' => "Bank already holds $have approved questions"];
-
-        $r = self::createDraft($topicId, self::systemUserId(), max(1, min($want, $min - $have + 2)), 'practice');
-        return ['added' => $r['approved'], 'quarantined' => $r['quarantined'],
-                'reason' => sprintf('%d approved, %d held for review', $r['approved'], $r['quarantined'])];
-    }
-
-    /** Existing question stems, so the writer does not repeat itself. */
-    private static function existingStems(int $topicId): array
-    {
-        if ($topicId <= 0) return [];
-        $rows = q('SELECT question_text FROM questions WHERE topic_id=? ORDER BY id DESC LIMIT 12', [$topicId]);
-        return array_map(static fn($r) => mb_substr((string)$r['question_text'], 0, 160), $rows);
-    }
-
-    private static function topic(int $topicId): ?array
-    {
-        return q1('SELECT t.*, s.name AS subject_name, u.title AS unit_title
-                     FROM topics t JOIN subjects s ON s.id=t.subject_id
-                     LEFT JOIN units u ON u.id=t.unit_id WHERE t.id=?', [$topicId]);
-    }
-
-    /** Background work is attributed to an admin account, not to nobody. */
-    private static function systemUserId(): ?int
-    {
-        $id = qv('SELECT id FROM users WHERE role="admin" AND is_active=1 ORDER BY id LIMIT 1');
-        return $id === null ? null : (int)$id;
+        $out = [];
+        foreach (array_slice($items, 0, $count) as $it) {
+            if (!is_array($it)) continue;
+            $correct = strtoupper(substr((string)($it['correct'] ?? ''), 0, 1));
+            if (!in_array($correct, ['A','B','C','D'], true)) continue;
+            foreach (['question','a','b','c','d'] as $f) {
+                if (!is_string($it[$f] ?? null) || trim($it[$f]) === '') continue 2;
+                if ($f !== 'question' && mb_strlen(trim($it[$f])) > 400) continue 2;
+            }
+            if (count(array_unique(array_map(static fn($key) => mb_strtolower(trim($it[$key])), ['a', 'b', 'c', 'd']))) !== 4) continue;
+            $out[] = [
+                'question'     => trim((string)$it['question']),
+                'a' => trim((string)$it['a']), 'b' => trim((string)$it['b']),
+                'c' => trim((string)$it['c']), 'd' => trim((string)$it['d']),
+                'correct'      => $correct,
+                'explanation'  => trim((string)($it['explanation'] ?? '')),
+                'difficulty'   => in_array($it['difficulty'] ?? '', ['easy','medium','hard'], true)
+                                    ? $it['difficulty'] : 'medium',
+                'expected_sec' => max(10, min(300, (int)($it['expected_sec'] ?? 45))),
+            ];
+        }
+        return $out ?: null;
     }
 }

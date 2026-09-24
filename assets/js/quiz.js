@@ -1,4 +1,4 @@
-/* HexMind - quiz runner: navigation, countdown, per-question timing. */
+/* IQORA - quiz runner: navigation, countdown, per-question timing. */
 (function () {
   'use strict';
 
@@ -10,7 +10,7 @@
   var elapsed = document.getElementById('elapsed');
   if (!form || !slides.length) return;
 
-  var limit    = (window.HEXMIND_QUIZ && window.HEXMIND_QUIZ.limit) || 600;
+  var limit    = (window.IQORA_QUIZ && window.IQORA_QUIZ.limit) || 600;
   var current  = 0;
   var started  = Date.now();
   var enteredAt = Date.now();          // when the visible question was opened

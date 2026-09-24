@@ -68,7 +68,6 @@ function nav_for(array $user): array
                 ['admin/subjects.php',    'layers',   'Subjects & Topics'],
             ],
             'System' => [
-                ['admin/ai.php',          'zap',      'AI Control Room'],
                 ['admin/logs.php',        'activity', 'Activity Logs'],
                 ['notifications.php',     'bell',     'Notifications', unread_count($uid)],
             ],
@@ -94,12 +93,10 @@ function layout_head(string $title, string $subtitle = '', ?array $user = null):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title><?= e($title) ?> &middot; <?= e(APP_NAME) ?></title>
 <link rel="stylesheet" href="<?= e(base_url('assets/css/style.css')) ?>">
 <link rel="stylesheet" href="<?= e(base_url('assets/css/workspace.css')) ?>">
-<link rel="stylesheet" href="<?= e(base_url('assets/css/glass.css')) ?>">
-<meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 </head>
 <body class="workspace">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -175,7 +172,7 @@ function layout_head(string $title, string $subtitle = '', ?array $user = null):
     </header>
 
     <main class="content" id="main-content" tabindex="-1">
-      <?php if (getenv('HEXMIND_DEMO') === '1'): ?><div class="demo-notice"><?= icon('info', 13) ?> Demo workspace · Sample learning activity. Changes are saved to a separate demo database.</div><?php endif; ?>
+      <?php if (getenv('IQORA_DEMO') === '1'): ?><div class="demo-notice"><?= icon('info', 13) ?> Demo workspace · Sample learning activity. Changes are saved to a separate demo database.</div><?php endif; ?>
       <?php foreach (take_flash() as $f):
             $fi = match ($f['type']) {
                 'success' => 'check', 'warning' => 'alert',
@@ -193,7 +190,6 @@ function layout_foot(): void
   </div>
 </div>
 <script src="<?= e(base_url('assets/js/app.js')) ?>"></script>
-<script src="<?= e(base_url('assets/js/ai.js')) ?>" data-work-url="<?= e(base_url('api/work.php')) ?>"></script>
 </body>
 </html>
 <?php

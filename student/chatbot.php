@@ -30,7 +30,7 @@ layout_head('Study Assistant', 'Ask about your results, study plan and syllabus 
         <?php if (!$history): ?>
           <div class="msg bot">
             <span class="avatar sm gold">Hx</span>
-            <div class="msg__bubble">Hi, I am the HexMind study assistant.
+            <div class="msg__bubble">Hi, I am the IQORA study assistant.
 
 I can see your quiz results, so I can tell you which topics need work, what to study next, and how your progress is going.
 

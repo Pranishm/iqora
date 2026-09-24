@@ -38,7 +38,7 @@ layout_head('My Learning Path', 'Built from your quiz results, in the order you 
       <h3><?= $allStrong ? 'Your assessed topics are strong' : 'Your next study plan starts with a quiz' ?></h3>
       <p class="small"><?= $allStrong
           ? 'You have no weak or moderate topics to revise right now. Assess another topic or practise again to keep your knowledge fresh.'
-          : 'Take a topic quiz and HexMind will identify what to revise and build your study steps.' ?></p>
+          : 'Take a topic quiz and IQORA will identify what to revise and build your study steps.' ?></p>
       <a class="btn" href="<?= e(base_url('student/quizzes.php')) ?>"><?= icon('play',15) ?>Browse quizzes</a>
     </div>
   </div>

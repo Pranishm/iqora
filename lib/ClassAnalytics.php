@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - class-wide analytics for teachers and admins.
+ * IQORA - class-wide analytics for teachers and admins.
  *
  * Answers the questions a teacher actually asks about a cohort:
  *   - How is the class doing overall, in marks and in mastery?
@@ -468,7 +468,7 @@ final class ClassAnalytics
                 'priority' => 2, 'icon' => 'users',
                 'title'    => count($inactive) . ' student' . (count($inactive) === 1 ? ' has' : 's have') . ' not attempted any quiz',
                 'detail'   => list_phrase(array_column($inactive, 'name'))
-                            . ' have no results at all, so HexMind cannot build them a learning path.',
+                            . ' have no results at all, so IQORA cannot build them a learning path.',
             ];
         }
 

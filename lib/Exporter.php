@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - performance exports.
+ * IQORA - performance exports.
  *
  * Scopes:  one student | a chosen set | one year | every year
  * Detail:  summary (a row per student) | detailed (adds every assessed topic
@@ -192,7 +192,7 @@ final class Exporter
             }
         }
 
-        $tmp = tempnam(sys_get_temp_dir(), 'hexmind') ?: throw new RuntimeException('No temp file.');
+        $tmp = tempnam(sys_get_temp_dir(), 'iqora') ?: throw new RuntimeException('No temp file.');
         $zip = new ZipArchive();
         if ($zip->open($tmp, ZipArchive::OVERWRITE) !== true) throw new RuntimeException('Cannot create workbook.');
 
@@ -335,7 +335,7 @@ final class Exporter
              . '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
              . '<w:body>' . $b . '</w:body></w:document>';
 
-        $tmp = tempnam(sys_get_temp_dir(), 'hexmind') ?: throw new RuntimeException('No temp file.');
+        $tmp = tempnam(sys_get_temp_dir(), 'iqora') ?: throw new RuntimeException('No temp file.');
         $zip = new ZipArchive();
         if ($zip->open($tmp, ZipArchive::OVERWRITE) !== true) throw new RuntimeException('Cannot create document.');
 

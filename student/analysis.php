@@ -22,7 +22,7 @@ layout_head('AI Analysis', 'What your quiz results say about how you learn, and 
     <div class="empty">
       <div class="empty__ico"><?= icon('target', 24) ?></div>
       <h3>Nothing to analyse yet</h3>
-      <p>Take any topic quiz and HexMind will work out which topics you are weak in,
+      <p>Take any topic quiz and IQORA will work out which topics you are weak in,
          what kind of learner you are, and what to study first.</p>
       <a class="btn" href="<?= e(base_url('student/quizzes.php')) ?>"><?= icon('play', 15) ?>Take a quiz</a>
     </div>
@@ -214,7 +214,7 @@ layout_head('AI Analysis', 'What your quiz results say about how you learn, and 
     <div class="card">
       <div class="card__head"><h3>How this is worked out</h3></div>
       <p class="small muted mb0">
-        Your learning type comes from four things HexMind measures on every quiz: how often you
+        Your learning type comes from four things IQORA measures on every quiz: how often you
         answer correctly, how your speed compares with the time each question is expected to take,
         how steady your scores are between attempts, and whether you are getting better or worse.
         Nothing here is guessed &mdash; every suggestion above quotes the numbers behind it.

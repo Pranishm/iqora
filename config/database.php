@@ -17,9 +17,9 @@ function db(): PDO {
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]);
     } catch (PDOException $e) {
-        error_log('HexMind database connection failed: ' . $e->getMessage());
+        error_log('IQORA database connection failed: ' . $e->getMessage());
         http_response_code(503);
-        die('<h2 style="font-family:system-ui;padding:2rem">HexMind cannot reach the database.</h2>'
+        die('<h2 style="font-family:system-ui;padding:2rem">IQORA cannot reach the database.</h2>'
           . '<p style="font-family:system-ui;padding:0 2rem">Start MySQL in the XAMPP control panel, then import '
           . '<code>sql/schema.sql</code> and <code>sql/seed.sql</code>.</p>'
           . '<p style="font-family:system-ui;padding:0 2rem">If setup is complete, contact your administrator.</p>');

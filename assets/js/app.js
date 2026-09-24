@@ -1,4 +1,4 @@
-/* HexMind - shared UI behaviour. */
+/* IQORA - shared UI behaviour. */
 (function () {
   'use strict';
 

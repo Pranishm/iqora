@@ -1,6 +1,6 @@
 <?php
 /**
- * HexMind - leaderboards.
+ * IQORA - leaderboards.
  *
  * Ranking rule, applied everywhere: most marks first; on a tie the faster
  * attempt wins; on a further tie whoever submitted first. Only a student's

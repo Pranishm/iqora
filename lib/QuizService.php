@@ -4,7 +4,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/AnalysisEngine.php';
 require_once __DIR__ . '/PathGenerator.php';
 require_once __DIR__ . '/Gamification.php';
-require_once __DIR__ . '/AI/AIJobs.php';
 
 final class QuizService
 {
@@ -88,20 +87,6 @@ final class QuizService
             PathGenerator::recordAttempt($userId, $fresh);
             PathGenerator::generate($userId);
             $reward = Gamification::afterAttempt($userId, $fresh);
-
-            // The student sees their marks and a plan immediately. What the
-            // model adds - why each wrong answer was wrong, a scored mastery
-            // judgement, a rewritten path, a timing review - is queued: it
-            // takes seconds per call, and nobody should watch a spinner for it.
-            AIJobs::push('evaluate_attempt', ['attempt_id' => $attemptId],
-                         ['dedupe' => "evaluate_attempt:$attemptId", 'priority' => 1]);
-            AIJobs::push('integrity_check', ['attempt_id' => $attemptId],
-                         ['dedupe' => "integrity_check:$attemptId", 'priority' => 6]);
-            AIJobs::push('rewrite_path', ['user_id' => $userId],
-                         ['dedupe' => "rewrite_path:$userId", 'priority' => 3, 'delay' => 20]);
-            AIJobs::push('award_badge', ['user_id' => $userId, 'attempt_id' => $attemptId],
-                         ['dedupe' => "award_badge:$attemptId", 'priority' => 7]);
-
             log_activity($userId, 'quiz_submitted', 'quiz_attempt', $attemptId,
                          sprintf('%d/%d (%.0f%%) in %ds', $score, $totalMarks, $accuracy, $timeTaken));
             if ($ownsTransaction) $pdo->commit();

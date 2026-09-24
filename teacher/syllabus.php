@@ -132,7 +132,7 @@ $imports  = q('SELECT si.*, s.code, s.name AS subject_name, u.name AS by_name
                  LEFT JOIN users u ON u.id = si.uploaded_by
                 ORDER BY si.created_at DESC LIMIT 10');
 
-layout_head('Syllabus Upload', 'Upload a subject syllabus once. HexMind creates the units, topics and draft quizzes.', $user);
+layout_head('Syllabus Upload', 'Upload a subject syllabus once. IQORA creates the units, topics and draft quizzes.', $user);
 ?>
 
 <?php if ($preview):
@@ -326,7 +326,7 @@ Variables, Functions, DOM</pre>
       <?php if (AI_API_ENABLED && AI_API_KEY !== ''): ?>
         <div class="alert alert--success" style="margin:0 0 var(--s3)">
           <?= icon('check',16) ?><div>An external model is configured: <b><?= e(AI_API_MODEL) ?></b>.
-          HexMind will request subject questions. Verify every question and answer before publishing.</div>
+          IQORA will request subject questions. Verify every question and answer before publishing.</div>
         </div>
         <p class="small muted mb0">If the service is unavailable or returns invalid questions,
           the quiz remains an empty draft for you to complete manually.</p>

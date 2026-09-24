@@ -34,7 +34,7 @@ $rows = q("SELECT u.name AS student, u.roll_no, s.code AS subject_code, t.name A
 if ($export) {
     log_activity((int)$user['id'], 'report_exported', 'subject', $subjectId ?: null, count($rows) . ' rows');
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="hexmind-report-' . date('Ymd-His') . '.csv"');
+    header('Content-Disposition: attachment; filename="iqora-report-' . date('Ymd-His') . '.csv"');
     $out = fopen('php://output', 'w');
     fputcsv($out, ['Student', 'Roll No', 'Subject', 'Topic', 'Accuracy %', 'Pace %',
                    'Consistency %', 'Trend', 'Mastery %', 'Status', 'Attempts', 'Last Attempt']);
@@ -183,11 +183,11 @@ layout_head('Reports', 'A summary of class performance that you can export or pr
 <script>
 function exportToExcel() {
     var wb = XLSX.utils.table_to_book(document.getElementById('full-record-table'), {sheet:"Report"});
-    XLSX.writeFile(wb, 'hexmind-report.xlsx');
+    XLSX.writeFile(wb, 'iqora-report.xlsx');
 }
 function exportToPDF() {
     var element = document.getElementById('full-record-table');
-    html2pdf().from(element).save('hexmind-report.pdf');
+    html2pdf().from(element).save('iqora-report.pdf');
 }
 </script>
 

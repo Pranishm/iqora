@@ -1,4 +1,4 @@
-# iqora Private — AI-based Smart Adaptive Learning Platform
+# IQORA — AI-based Smart Adaptive Learning Platform
 
 Detects individual, **topic-level** learning gaps and automatically delivers a personalized
 learning path for every student.
@@ -21,7 +21,7 @@ Built for XAMPP (PHP 8.1 + MariaDB/MySQL). No Composer or Node build step — cl
 /Applications/XAMPP/xamppfiles/bin/php sql/demo_activity.php
 ```
 
-Then open **http://localhost/iqora/Private/**.
+Then open **http://localhost/IQORA/**.
 
 If your MySQL root account has a password, set it in `config/config.php` (`DB_PASS`).
 
@@ -29,9 +29,9 @@ If your MySQL root account has a password, set it in `config/config.php` (`DB_PA
 
 | Role    | Email                    | Password     |
 |---------|--------------------------|--------------|
-| Student | `pranish@hexmind.local`  | `student123` |
-| Teacher | `ravi@hexmind.local`     | `teacher123` |
-| Admin   | `admin@hexmind.local`    | `admin123`   |
+| Student | `pranish@iqora.local`  | `student123` |
+| Teacher | `ravi@iqora.local`     | `teacher123` |
+| Admin   | `admin@iqora.local`    | `admin123`   |
 
 All fifteen seeded students share `student123` — five in each year:
 

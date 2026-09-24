@@ -49,7 +49,7 @@ try {
     $pdo->commit();
 } catch (Throwable $ex) {
     if ($pdo->inTransaction()) $pdo->rollBack();
-    error_log('HexMind quiz start failed: ' . $ex->getMessage());
+    error_log('IQORA quiz start failed: ' . $ex->getMessage());
     flash('The quiz could not be started. Please try again.', 'error');
     redirect('student/quizzes.php');
 }
@@ -132,7 +132,7 @@ try {
 </div>
 
 <script>
-window.HEXMIND_QUIZ = { limit: <?= $remaining ?> };
+window.IQORA_QUIZ = { limit: <?= $remaining ?> };
 </script>
 <script src="<?= e(base_url('assets/js/quiz.js')) ?>"></script>
 </body>
